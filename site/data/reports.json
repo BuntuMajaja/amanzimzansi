@@ -1,6 +1,6 @@
 {
   "area": "Parkhurst, Parktown North and Rosebank, Johannesburg",
-  "generated": "2026-12-17T14:16:12.741Z",
+  "generated": "2026-12-17T14:46:47.501Z",
   "version": "0.2.0",
   "reports": [
     {
@@ -17,7 +17,7 @@
       "surface": "pavement",
       "status": "referred",
       "note": "Water rising through a broken pavement and running along the kerb into the road.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 67.7,
@@ -42,7 +42,7 @@
       "surface": "pavement at driveway",
       "status": "verified",
       "note": "Small seep pooling at a driveway entrance. Ground is wet around a sunken patch.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 53.6,
@@ -66,7 +66,7 @@
       "surface": "pavement",
       "status": "verified",
       "note": "Shallow pool beside a cracked pavement slab. Resident has left a container beside it.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 67.4,
@@ -90,7 +90,7 @@
       "surface": "pavement",
       "status": "referred",
       "note": "Steady flow into a dug-out pit next to a wall. Resident is filling containers from it.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 52.2,
@@ -114,7 +114,7 @@
       "surface": "kerb and road edge",
       "status": "referred",
       "note": "Clear water running along the kerb for about 20 m. Source is a broken pavement edge near a gate.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 47.5,
@@ -138,7 +138,7 @@
       "surface": "pavement excavation",
       "status": "repair_in_progress",
       "note": "Burst main exposed in an open excavation. Taped off and coned. Pipe still visible.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 70.9,
@@ -162,7 +162,7 @@
       "surface": "pavement excavation",
       "status": "repair_in_progress",
       "note": "Second excavation on the same block. Exposed pipe, tape and cones, paving lifted.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 55.7,
@@ -187,7 +187,7 @@
       "surface": "verge trench",
       "status": "referred",
       "note": "Trench along the verge left open after a repair. Tape is down and rubble is in the hole. Trip hazard for pedestrians.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 47.4,
@@ -211,7 +211,7 @@
       "surface": "paved sidewalk",
       "status": "verified",
       "note": "Water trailing across paving from a meter box lid towards the road.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 32.5,
@@ -235,7 +235,7 @@
       "surface": "paved corner",
       "status": "verified",
       "note": "Wet patch spreading over the paving at a street corner, beside a pole.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 29.1,
@@ -259,7 +259,7 @@
       "surface": "paved sidewalk",
       "status": "verified",
       "note": "Thin stream running down the sidewalk from a meter box.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 33.2,
@@ -284,7 +284,7 @@
       "surface": "verge",
       "status": "referred",
       "note": "Two meter boxes dug up with lids missing. Exposed fittings at risk of damage and theft.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 55.3,
@@ -308,7 +308,7 @@
       "surface": "road",
       "status": "closed",
       "note": "Old road patch from a past repair. Dry. Logged and closed, not a water fault.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 45,
@@ -332,7 +332,7 @@
       "surface": "road",
       "status": "closed",
       "note": "Pothole with sand fill. Dry. Passed to the roads agency, not a water fault.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 51.3,
@@ -356,7 +356,7 @@
       "surface": "verge",
       "status": "closed",
       "note": "Builder's sand pile on the verge. No water. Closed.",
-      "reporter": "Reporter T.M.",
+      "reporter": "Field reporter 01",
       "ai": {
         "model": "lfm3-vl:2b",
         "seconds": 91.2,
