@@ -4,7 +4,7 @@ Open, offline-first tools that let trained local youth report water leaks, have 
 
 **Live demo:** https://amanzi.vula-ai.africa (illustrative data from a demo walk in Parkhurst, Parktown North and Rosebank, Johannesburg)
 
-Version **0.2.0** · Apache-2.0 · built by [VULA AI](https://vula-ai.africa)
+Source: https://github.com/BuntuMajaja/amanzimzansi · Version **0.2.0** · Apache-2.0 · built by [VULA AI](https://vula-ai.africa)
 
 ---
 
