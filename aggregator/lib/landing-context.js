@@ -18,9 +18,8 @@ function buildThemeCSS() {
   return files.map(f => `<link rel="stylesheet" href="/css/${f}">`).join('\n');
 }
 
-function buildAnalyticsSnippet(slug) {
-  if (!slug) return '';
-  return `<!-- Polsia Analytics --><script>(function(){var slug=${JSON.stringify(slug)};if(!slug)return;var vid=localStorage.getItem('polsia_vid');if(!vid){vid='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);});localStorage.setItem('polsia_vid',vid);}new Image().src='https://polsia.com/api/beacon/pixel?s='+encodeURIComponent(slug)+'&v='+encodeURIComponent(vid);})();</script>`;
+function buildAnalyticsSnippet() {
+  return ''; // no third-party analytics
 }
 
 async function loadSuburbs() {
@@ -39,7 +38,7 @@ function buildMetros() {
 }
 
 async function buildLandingContext() {
-  const slug = process.env.POLSIA_ANALYTICS_SLUG || '';
+  const slug = process.env.ANALYTICS_SLUG || '';
   const suburbs = await loadSuburbs();
   return {
     slug,

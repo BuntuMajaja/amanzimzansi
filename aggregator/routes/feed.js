@@ -13,7 +13,7 @@ const SOURCES = {
   facebook:        { label: 'Johannesburg Water Facebook',     url: 'https://www.facebook.com/JohannesburgWater' },
   linkedin:        { label: 'Johannesburg Water LinkedIn',     url: 'https://www.linkedin.com/company/johannesburg-water' },
   callCentre:      { label: 'JW call centre',                  url: 'tel:+27116881699' },
-  dataPlatformUrl: { label: 'AmanziMzansi landing',            url: 'https://amanzimzansi.polsia.app' },
+  dataPlatformUrl: { label: 'AmanziMzansi landing',            url: 'https://amanzi.vula-ai.africa' },
 };
 
 const METHODOLOGY = [

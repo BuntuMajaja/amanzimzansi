@@ -5,7 +5,7 @@
  * scores priority, and upserts to the DB. Each run is tracked in ingestion_runs.
  *
  * Run manually: node services/ingest.js
- * Scheduled via: polsia.toml [[crons]] (ingest-jhb-faults, every 4hrs)
+ * Scheduled via: an external scheduler, every 4 hours
  *
  * Does NOT own: API routing, scraping source-specific logic (see services/jw-scraper.js).
  */
