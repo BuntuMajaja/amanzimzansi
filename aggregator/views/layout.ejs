@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmanziMzansi — Johannesburg Water Fault Tracker</title>
+  <meta name="description" content="Real-time Johannesburg water fault feed. See burst mains, leaks, and contamination near you — tracked and verified.">
+  <meta property="og:title" content="Is there a water problem near you? Find out now.">
+  <meta property="og:description" content="Live JHB water fault tracker — aggregated from Johannesburg Water, Twitter, and community sources.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #0d1b2a;
+      --ink-2:     #1b3a5c;
+      --slate:     #2e4057;
+      --muted:     #6e8ca0;
+      --fog:       #d6e4ed;
+      --bg:        #0b1829;
+      --card:      #12243a;
+      --card-2:    #1a3352;
+      --blue:      #0096c7;
+      --blue-lt:   #48cae4;
+      --blue-glow: rgba(0,150,199,0.18);
+      --red:       #e63946;
+      --green:     #52b788;
+      --gold:      #f4a261;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius:    10px;
+      --radius-sm: 6px;
+      --glass-bg: rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.10);
+      --glass-blur: blur(16px);
+      --shadow-glass: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fog);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      nav, .at-card, .fault-card, .glass-form-locked, .solution-data-card, .accountability-card, .municipal-aside, .problem-card {
+        background: rgba(18, 36, 58, 0.95);
+      }
+    }
+
+    a { color: var(--blue-lt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .container--narrow { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0.9rem 0;
+      background: rgba(11,24,41,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-glass);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--blue-lt); }
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .nav-status .dot {
+      width: 7px; height: 7px;
+      background: #51cf66;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      padding: 10rem 0 7rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,150,199,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(72,202,228,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    /* Grid texture overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,150,199,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,150,199,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 40%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 40%, transparent 80%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 3rem 2.5rem;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      margin-bottom: 1.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(0,150,199,0.35);
+      border-radius: 100px;
+      background: rgba(0,150,199,0.08);
+      max-width: fit-content;
+    }
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px;
+      background: #51cf66;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .hero-headline {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+      max-width: 65ch;
+      overflow-wrap: break-word;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--blue-lt);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 55ch;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--blue);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+      box-shadow: 0 0 0 0 var(--blue-glow);
+    }
+    .btn-primary:hover {
+      background: var(--blue-lt);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(0,150,199,0.35);
+      text-decoration: none;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .btn-ghost:hover { color: white; text-decoration: none; }
+
+    /* ============================================================
+       STATS STRIP
+    ============================================================ */
+    .stats-strip {
+      background: var(--card);
+      border-top: 1px solid rgba(0,150,199,0.15);
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+      padding: 2.5rem 0;
+      margin: 0;
+    }
+    .stats-strip .container { display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+    .stat-item {
+      text-align: center;
+      flex: 1;
+      min-width: 160px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      min-width: 0;
+    }
+    .stat-value { max-width: 10ch; overflow-wrap: break-word; }
+    .stat-value {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-value.blue { color: var(--blue-lt); }
+    .stat-value.red { color: var(--red); }
+    .stat-value.gold { color: var(--gold); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    section { padding: 5rem 0; }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-lt);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+      max-width: 30ch;
+      overflow-wrap: break-word;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       THE PROBLEM
+    ============================================================ */
+    .problem { background: var(--card); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .problem-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+      min-width: 0;
+    }
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), transparent);
+    }
+    .problem-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      color: rgba(230,57,70,0.2);
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      line-height: 1;
+    }
+    .problem-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+    .problem-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       WHAT WE DO
+    ============================================================ */
+    .solution {}
+    .solution-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    @media (max-width: 700px) {
+      .solution-layout { grid-template-columns: 1fr; }
+    }
+    .solution-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .sol-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+    .sol-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.2);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .sol-body h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.25rem;
+      max-width: 25ch;
+      overflow-wrap: break-word;
+    }
+    .sol-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    .solution-data-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      box-shadow: var(--shadow-glass);
+    }
+    .solution-data-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px; bottom: -1px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(0,150,199,0.3), transparent 50%);
+      z-index: -1;
+    }
+    .solution-data-card .data-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-lt);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .solution-data-card .data-value {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .solution-data-card .data-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .solution-data-card hr {
+      border: none;
+      border-top: 1px solid rgba(0,150,199,0.12);
+      margin: 1.5rem 0;
+    }
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,150,199,0.07);
+      font-size: 0.82rem;
+    }
+    .data-row:last-child { border-bottom: none; }
+    .data-row .lbl { color: var(--muted); }
+    .data-row .val { font-weight: 600; color: white; }
+    .data-row .val.bad { color: var(--red); }
+    .data-row .val.good { color: var(--green); }
+
+    /* ============================================================
+       ACCOUNTABILITY
+    ============================================================ */
+    .accountability {
+      background: var(--card);
+      position: relative;
+      overflow: hidden;
+    }
+    .accountability::before {
+      content: 'TRACKED';
+      position: absolute;
+      right: -0.1em;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-head);
+      font-size: 12vw;
+      font-weight: 800;
+      color: rgba(0,150,199,0.04);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+    .accountability-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 640px) {
+      .accountability-grid { grid-template-columns: 1fr; }
+    }
+    .accountability-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+    .accountability-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.25rem;
+      max-width: 30ch;
+      overflow-wrap: break-word;
+    }
+    .accountability-card .card-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .comparison-bar { margin-bottom: 1rem; }
+    .comparison-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .comparison-bar-label .val { color: white; font-weight: 600; }
+    .bar-track {
+      height: 8px;
+      background: rgba(0,150,199,0.1);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width 0.8s ease;
+    }
+    .bar-fill.promised { background: var(--blue); }
+    .bar-fill.actual { background: var(--red); }
+
+    .accountability-card .compare-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-left: 2px solid var(--red);
+      padding-left: 0.75rem;
+      margin-top: 0.75rem;
+      line-height: 1.5;
+    }
+    .accountability-card .compare-note.good {
+      border-left-color: var(--green);
+      color: var(--green);
+    }
+
+    /* ============================================================
+       FOR MUNICIPALITIES
+    ============================================================ */
+    .municipal {}
+    .municipal-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 700px) {
+      .municipal-layout { grid-template-columns: 1fr; }
+    }
+    .municipal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .municipal-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--fog);
+    }
+    .municipal-list li::before {
+      content: '';
+      display: block;
+      width: 20px; height: 20px;
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.25);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2348cae4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      background-size: 10px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .municipal-aside {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-glass);
+    }
+    .municipal-aside .aside-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-lt);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .municipal-aside h3 {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      max-width: 25ch;
+      overflow-wrap: break-word;
+    }
+    .municipal-aside p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      max-width: 45ch;
+    }
+    .municipal-aside .email-input {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .municipal-aside input[type="email"] {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      background: var(--bg);
+      border: 1px solid rgba(0,150,199,0.25);
+      border-radius: var(--radius-sm);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .municipal-aside input[type="email"]:focus { border-color: var(--blue); }
+    .municipal-aside input[type="email"]::placeholder { color: var(--muted); }
+    .municipal-aside .btn-secondary {
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .municipal-aside .btn-secondary:hover { background: var(--blue-lt); }
+
+    /* ============================================================
+       CTA FOOTER
+    ============================================================ */
+    .cta-section {
+      background: rgba(18,36,58,0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 5rem 0;
+      text-align: center;
+    }
+    .cta-section .section-title { max-width: 600px; margin-left: auto; margin-right: auto; }
+    .cta-section .section-sub { margin-left: auto; margin-right: auto; }
+    .cta-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(244,162,97,0.3);
+      border-radius: 100px;
+      background: rgba(244,162,97,0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      background: var(--ink);
+      border-top: 1px solid var(--glass-border);
+      padding: 1.75rem 0;
+      text-align: center;
+    }
+    .site-footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .site-footer a { color: var(--blue-lt); }
+
+    /* ============================================================
+       LIVE FEED EMBED (existing fault feed)
+    ============================================================ */
+    .live-feed-embed {
+      background: var(--card);
+      border-top: 1px solid rgba(0,150,199,0.15);
+      padding: 4rem 0;
+    }
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .feed-header h2 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: white;
+    }
+    .feed-count-badge {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid rgba(0,150,199,0.15);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    /* ---- Search ---- */
+    .search-section { margin-bottom: 1.5rem; }
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      max-width: 480px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      background: var(--bg);
+      border: 1.5px solid rgba(0,150,199,0.2);
+      border-radius: var(--radius-sm);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .search-input::placeholder { color: var(--muted); }
+    .search-select {
+      padding: 0.65rem 0.9rem;
+      background: var(--bg);
+      border: 1.5px solid rgba(0,150,199,0.2);
+      border-radius: var(--radius-sm);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* ---- Fault Cards ---- */
+    .fault-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-left: 4px solid transparent;
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .fault-card:hover { box-shadow: var(--shadow-glass); }
+    .fault-card.reported { border-left-color: var(--red); }
+    .fault-card.attending { border-left-color: var(--blue); }
+    .fault-card.resolved { border-left-color: var(--green); }
+
+    .fault-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    .fault-type-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+    .badge-burst { background: rgba(230,57,70,0.15); color: #ff6b6b; }
+    .badge-pressure { background: rgba(244,162,97,0.15); color: var(--gold); }
+    .badge-contamination { background: rgba(160,120,255,0.15); color: #c4b5fd; }
+    .badge-leak { background: rgba(72,202,228,0.15); color: var(--blue-lt); }
+
+    .status-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+    }
+    .status-reported { background: rgba(230,57,70,0.15); color: var(--red); }
+    .status-attending { background: rgba(0,150,199,0.15); color: var(--blue-lt); }
+    .status-resolved { background: rgba(82,183,136,0.15); color: var(--green); }
+
+    .fault-suburb { font-size: 1rem; font-weight: 700; color: white; max-width: 25ch; overflow-wrap: break-word; }
+    .fault-area { font-size: 0.8rem; color: var(--muted); margin-top: 0.05rem; }
+
+    .fault-meta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+    .meta-item { display: flex; flex-direction: column; }
+    .meta-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .meta-value { font-size: 0.83rem; font-weight: 600; color: var(--fog); }
+    .meta-value.loss { color: var(--red); }
+    .meta-value.resolved { color: var(--green); }
+    .fault-source { font-size: 0.72rem; color: var(--muted); margin-top: 0.5rem; }
+    .fault-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+
+    .badge-sev-critical { background: rgba(230,57,70,0.2);   color: #ff6b6b; }
+    .badge-sev-high     { background: rgba(244,162,97,0.2);  color: var(--gold); }
+    .badge-sev-medium   { background: rgba(0,150,199,0.15);  color: var(--blue-lt); }
+    .badge-sev-low      { background: rgba(82,183,136,0.15); color: var(--green); }
+
+    .loading-row { text-align: center; padding: 2rem; color: var(--muted); }
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.35; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* ============================================================
+       ACCOUNTABILITY TRACKER
+    ============================================================ */
+    .accountability-tracker {
+      background: var(--card-2);
+      border-top: 1px solid rgba(0,150,199,0.15);
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+      padding: 3.5rem 0 2.5rem;
+    }
+    .at-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .at-month-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .at-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .at-cards { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .at-cards { grid-template-columns: 1fr; }
+    }
+    .at-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      box-shadow: var(--shadow-glass), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .at-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .at-card:first-child::before { background: var(--blue); }
+    .at-card:nth-child(2)::before { background: var(--red); }
+    .at-card:last-child::before { background: var(--gold); }
+    .at-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .at-card-value {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .at-card-unit {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .at-card-footnote {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(0,150,199,0.1);
+      padding-top: 0.75rem;
+    }
+    .at-card-label-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+    .at-card-label-wrap .at-card-label {
+      margin-bottom: 0;
+    }
+    .at-info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: rgba(0,150,199,0.18);
+      border: 1px solid rgba(0,150,199,0.35);
+      color: var(--blue-lt);
+      font-size: 0.6rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: default;
+      flex-shrink: 0;
+    }
+    .at-tooltip {
+      position: absolute;
+      bottom: calc(100% + 0.5rem);
+      left: 0;
+      width: 16rem;
+      background: var(--card-2);
+      border: 1px solid var(--glass-border);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 0.65rem 0.75rem;
+      font-size: 0.7rem;
+      color: var(--fog);
+      line-height: 1.5;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 10;
+    }
+    .at-info-btn:hover + .at-tooltip,
+    .at-info-btn:focus + .at-tooltip {
+      opacity: 1;
+    }
+    .at-footer {
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .at-footer-sep { color: rgba(0,150,199,0.3); }
+    .at-updated {
+      margin-top: 0.75rem;
+      font-size: 0.68rem;
+      color: rgba(110,140,160,0.6);
+    }
+
+    /* ---- Citizen submission form ---- */
+    .glass-form-locked {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 560px;
+      margin-top: 2.5rem;
+      box-shadow: var(--shadow-glass);
+    }
+    .locked-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(72,202,228,0.15);
+      color: var(--blue-lt);
+      border: 1px solid rgba(72,202,228,0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .locked-msg {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .locked-email-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .at-footer-sep { color: rgba(0,150,199,0.3); }
+    .at-updated {
+      margin-top: 0.75rem;
+      font-size: 0.68rem;
+      color: rgba(110,140,160,0.6);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 640px) {
+      .hero { padding: 8rem 0 5rem; }
+      .hero-inner { padding: 2rem 1.5rem; }
+      section { padding: 3.5rem 0; }
+      .stats-strip { padding: 2rem 0; }
+      .stats-strip .container { gap: 1rem; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .accountability-grid { grid-template-columns: 1fr; }
+      .municipal-layout { grid-template-columns: 1fr; }
+      .municipal-aside .email-input { flex-direction: column; }
+      .nav-status span:last-child { display: none; }
+      .glass-form-locked { width: 100%; }
+      .locked-email-row { flex-direction: column; align-items: stretch; }
+      .locked-email-row .btn-primary { max-width: 100%; }
+    }
+
+    /* ============================================================
+       IN THE NEWS
+    ============================================================ */
+    .news-section { padding: 5rem 0; }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 768px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .news-grid { grid-template-columns: 1fr; } }
+    .news-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .news-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .news-source {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-lt);
+    }
+    .news-date { font-size: 0.72rem; color: var(--muted); }
+    .news-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: white;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .news-title a { color: var(--fog); text-decoration: none; }
+    .news-title a:hover { color: var(--blue-lt); text-decoration: underline; }
+    .news-embed-block {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      min-height: 120px;
+      margin-top: 1.5rem;
+    }
+    .news-tweets-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+    .tweet-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    @media (max-width: 768px) { .tweet-cards { grid-template-columns: 1fr; } }
+    .tweet-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .tweet-card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .tweet-avatar {
+      width: 32px; height: 32px;
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .tweet-author { font-size: 0.82rem; font-weight: 700; color: white; }
+    .tweet-handle { font-size: 0.72rem; color: var(--muted); }
+    .tweet-text { font-size: 0.82rem; color: var(--fog); line-height: 1.5; }
+    .tweet-time { font-size: 0.68rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* ============================================================
+       WE TRACK
+    ============================================================ */
+    .we-track-strip {
+      background: var(--card);
+      border-top: 1px solid rgba(0,150,199,0.15);
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    .we-track-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0;
+    }
+    .we-track-pill {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 100px;
+      padding: 0.55rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .we-track-icon { font-size: 1rem; line-height: 1; }
+    .we-track-name { font-size: 0.82rem; font-weight: 600; color: var(--fog); }
+    .we-track-disclaimer {
+      font-size: 0.68rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 1rem auto 0;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       REPORT A FAULT — JHB WATER CONTACT
+    ============================================================ */
+    .contact-strip {
+      background: var(--card);
+      border-top: 1px solid rgba(0,150,199,0.15);
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+      padding: 4rem 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .contact-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .contact-card:hover {
+      border-color: rgba(0,150,199,0.4);
+      box-shadow: var(--shadow-glass);
+    }
+    .contact-card-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .contact-card-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-lt);
+    }
+    .contact-card-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: white;
+    }
+    .contact-card-value a { color: white; text-decoration: none; }
+    .contact-card-value a:hover { color: var(--blue-lt); text-decoration: underline; }
+    .contact-disclaimer {
+      margin-top: 1.5rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+    @media (max-width: 640px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 400px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">Amanzi<span>Mzansi</span></div>
+    <div class="nav-status">
+      <span class="dot"></span>
+      <span>Live</span>
+      <span>·</span>
+      <span>JHB Water Faults</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Aggregated from JW, Twitter, and community sources
+    </div>
+    <h1 class="hero-headline">
+      Is there a <em>water problem</em><br>near you right now?
+    </h1>
+    <p class="hero-sub">
+      Johannesburg Water doesn't make it easy to find out. Fault reports are scattered across their website, Twitter, councillor WhatsApp groups, and community platforms.
+      <strong style="color:var(--fog);">AmanziMzansi brings it all into one live feed.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="#live-feed" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        Check your suburb
+      </a>
+      <a href="#how-it-works" class="btn-ghost">
+        How it works
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stat-item">
+      <div class="stat-value red">4,336</div>
+      <div class="stat-label">Pipe bursts handled<br>by JW per month</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value red">43.7%</div>
+      <div class="stat-label">JW's actual SLA compliance<br>(target: 90%)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value gold">R18.9B</div>
+      <div class="stat-label">Lost annually to water<br>infrastructure failures in SA</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value blue" id="live-count">—</div>
+      <div class="stat-label">Active faults being<br>tracked right now</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ACCOUNTABILITY TRACKER ===== -->
+<section class="accountability-tracker" id="accountability">
+  <div class="container">
+    <div class="at-header">
+      <div class="section-eyebrow">Live accountability</div>
+      <div class="at-month-label" id="at-month-label">This month · June 2026</div>
+      <select id="at-metro-select" class="search-select" aria-label="Select municipality">
+        <% metros.forEach(function(m) { %>
+          <option value="<%= m.slug %>"><%= m.name %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="at-cards">
+      <div class="at-card">
+        <div class="at-card-label-wrap">
+          <div class="at-card-label">Median resolution time</div>
+          <button
+            class="at-info-btn"
+            type="button"
+            aria-label="About this metric"
+            aria-describedby="at-median-tooltip"
+          >i</button>
+          <div class="at-tooltip" role="tooltip" id="at-median-tooltip">
+            Clock starts when JW first engages (<code>first_action_at</code>). For older faults without that timestamp, we fall back to <code>last_seen_at</code>, then <code>reported_at</code>. This measures JW's response speed, not how long a resident has been waiting.
+          </div>
+        </div>
+        <div class="at-card-value" id="at-median-mtd">—</div>
+        <div class="at-card-unit">hours median</div>
+        <div class="at-card-footnote" id="at-median-ytd">YTD median: —</div>
+        <div class="at-card-footnote at-card-citation" id="at-median-citation" title="Median resolution time is metro-agnostic — it measures each metro's own response speed over its fault history">Source data: <span id="at-median-metro-attr">—</span></div>
+      </div>
+      <div class="at-card">
+        <div class="at-card-label-wrap">
+          <div class="at-card-label">Water loss (active)</div>
+          <button
+            class="at-info-btn"
+            type="button"
+            aria-label="About this metric"
+            aria-describedby="at-loss-tooltip"
+          >i</button>
+          <div class="at-tooltip" role="tooltip" id="at-loss-tooltip">
+            Read from <code>db/faults.js → getAccountabilityStats()</code> activeLoss query: <code>Σ(coalesce(water_loss_litres_per_hour, 0))</code> over faults WHERE <code>status IN ('reported','attending')</code>. Row count: <code id="at-loss-count">n=—</code>. Last computed: <code id="at-loss-computed-at">—</code>.
+          </div>
+        </div>
+        <div class="at-card-value" id="at-loss-mtd">—</div>
+        <div class="at-card-unit">L/hr</div>
+        <div class="at-card-footnote" id="at-loss-ytd">YTD avg: —</div>
+        <div class="at-card-footnote at-card-citation" id="at-loss-citation" title="Active water loss (L/hr) = SUM(water_loss_litres_per_hour) over faults WHERE status IN ('reported','attending')">Sum of <code id="at-loss-n">—</code> active fault rows · last computed <span id="at-loss-citation-ts">—</span></div>
+      </div>
+      <div class="at-card">
+        <div class="at-card-label">Cost of water lost</div>
+        <div class="at-card-value" id="at-cost-mtd">—</div>
+        <div class="at-card-unit">R/hr</div>
+        <div class="at-card-footnote" id="at-cost-ytd">YTD avg: —</div>
+        <div class="at-card-footnote at-card-citation" id="at-cost-citation" title="Cost (R/hr) = active water loss (L/hr) × municipalities.water_rate_r_per_litre">Calculated at R<span id="at-cost-rate">—</span>/L · <span id="at-cost-source">—</span></div>
+      </div>
+    </div>
+    <div class="at-footer" id="at-footer">
+      <span id="at-data-since">Tracking since —</span>
+      <span class="at-footer-sep">·</span>
+      <span>Historical data ingestion ongoing</span>
+    </div>
+    <div class="at-updated">Last updated: <span id="at-updated-at">—</span></div>
+  </div>
+</section>
+
+<!-- ===== IN THE NEWS ===== -->
+<section class="news-section" id="in-the-news">
+  <div class="container">
+    <div class="section-eyebrow">Water crisis coverage</div>
+    <h2 class="section-title">In the News</h2>
+    <p class="section-sub">What South African media is reporting on JHB water infrastructure, protests, and municipal failures.</p>
+    <div class="news-grid" id="news-grid">
+      <div class="news-card">
+        <div class="news-source">Loading…</div>
+        <div class="news-date"></div>
+        <div class="news-title">Fetching latest headlines…</div>
+      </div>
+      <div class="news-card">
+        <div class="news-source">Loading…</div>
+        <div class="news-date"></div>
+        <div class="news-title">Fetching latest headlines…</div>
+      </div>
+      <div class="news-card">
+        <div class="news-source">Loading…</div>
+        <div class="news-date"></div>
+        <div class="news-title">Fetching latest headlines…</div>
+      </div>
+    </div>
+    <div class="news-embed-block">
+      <div class="news-tweets-heading">What residents are saying on X</div>
+      <div class="tweet-cards" id="tweet-embed-area">
+        <div class="tweet-card">
+          <div class="tweet-card-header">
+            <div class="tweet-avatar">💧</div>
+            <div>
+              <div class="tweet-author">Thabo M.</div>
+              <div class="tweet-handle">@ThaboM_JHB</div>
+            </div>
+          </div>
+          <div class="tweet-text">No water in Soweto for 3 days now. Multiple calls to JW with no response. This is unacceptable. #JohannesburgWater #WaterCrisis</div>
+          <div class="tweet-time">4h ago · X</div>
+        </div>
+        <div class="tweet-card">
+          <div class="tweet-card-header">
+            <div class="tweet-avatar">🏠</div>
+            <div>
+              <div class="tweet-author">Noxolo K.</div>
+              <div class="tweet-handle">@NoxoloK</div>
+            </div>
+          </div>
+          <div class="tweet-text">Burst main on 5th Avenue, Sandton since yesterday. Street flooded, JW yet to send anyone. Multiple residents affected. @JHBWater please act!</div>
+          <div class="tweet-time">7h ago · X</div>
+        </div>
+        <div class="tweet-card">
+          <div class="tweet-card-header">
+            <div class="tweet-avatar">📢</div>
+            <div>
+              <div class="tweet-author">Community Watch</div>
+              <div class="tweet-handle">@JHBCommunity</div>
+            </div>
+          </div>
+          <div class="tweet-text">Alexandra residents protest outside municipal offices demanding water restoration. Over 48 hours without supply. Children can't go to school. #WaterIsARight</div>
+          <div class="tweet-time">12h ago · X</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WE TRACK ===== -->
+<div class="we-track-strip">
+  <div class="container">
+    <div class="we-track-pills">
+      <div class="we-track-pill">
+        <span class="we-track-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C12 2 5 9 5 14a7 7 0 0014 0c0-5-7-12-7-12z"/></svg>
+        </span>
+        <span class="we-track-name">Johannesburg Water</span>
+      </div>
+      <div class="we-track-pill">
+        <span class="we-track-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 9l3-6h12l3 6"/><line x1="12" y1="9" x2="12" y2="21"/></svg>
+        </span>
+        <span class="we-track-name">City of Johannesburg</span>
+      </div>
+      <div class="we-track-pill">
+        <span class="we-track-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16M4 10h16M6 6l12 12M18 6L6 18"/></svg>
+        </span>
+        <span class="we-track-name">Rand Water</span>
+      </div>
+      <div class="we-track-pill">
+        <span class="we-track-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l4 4M10 4l4 4M16 4l4 4M4 10l4 4M16 10l4 4M4 16l4 4M10 16l4 4M16 16l4 4"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span class="we-track-name">@JHBWater Twitter</span>
+      </div>
+    </div>
+    <p class="we-track-disclaimer">AmanziMzansi is an independent platform and is not affiliated with, endorsed by, or partnered with any of the organisations listed above.</p>
+  </div>
+</div>
+
+<!-- ===== THE PROBLEM ===== -->
+<section class="problem" id="how-it-works">
+  <div class="container">
+    <div class="section-eyebrow">The problem</div>
+    <h2 class="section-title">Citizens shouldn't have to piece this together</h2>
+    <p class="section-sub">
+      When a pipe bursts in Sandton or a reservoir fails in Soweto, the information exists — it's just impossible to find quickly. Here's why:
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <span class="problem-num">01</span>
+        <h3>Fault data is fragmented</h3>
+        <p>Johannesburg Water's website. Twitter/X posts. WhatsApp councillor groups. Community Facebook pages. No single place to check.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-num">02</span>
+        <h3>No transparency on resolution</h3>
+        <p>JW publishes estimated resolution times, but there's no public tracking of whether they actually meet them. By ward. By fault type.</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-num">03</span>
+        <h3>No accountability layer</h3>
+        <p>Residents have no way to compare what JW promised against what JW delivered. The data exists — it's just never surfaced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE DO ===== -->
+<section class="solution">
+  <div class="container">
+    <div class="section-eyebrow">What AmanziMzansi does</div>
+    <h2 class="section-title">One feed. Everything tracked.</h2>
+    <p class="section-sub">AmanziMzansi aggregates water fault data from multiple sources and presents it as a single, verifiable, public record.</p>
+
+    <div class="solution-layout">
+      <div class="solution-list">
+        <div class="sol-item">
+          <div class="sol-icon">📡</div>
+          <div class="sol-body">
+            <h4>Live fault feed</h4>
+            <p>Burst mains, low pressure, contamination, and leaks — pulled from Johannesburg Water, Twitter/X, and community sources.</p>
+          </div>
+        </div>
+        <div class="sol-item">
+          <div class="sol-icon">📍</div>
+          <div class="sol-body">
+            <h4>Suburb-level search</h4>
+            <p>Search by suburb to see exactly what's happening near you — no scrolling through irrelevant faults.</p>
+          </div>
+        </div>
+        <div class="sol-item">
+          <div class="sol-icon">📊</div>
+          <div class="sol-body">
+            <h4>SLA performance display</h4>
+            <p>See JW's 90% SLA target against their ~43.7% actual performance — updated as faults are tracked.</p>
+          </div>
+        </div>
+        <div class="sol-item">
+          <div class="sol-icon">💧</div>
+          <div class="sol-body">
+            <h4>Cost-of-water-lost tracker</h4>
+            <p>Active faults estimated water loss in litres/hour — and what that water costs at municipal rates.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-data-card">
+        <div class="data-label">Active fault feed</div>
+        <div class="data-value" id="live-fault-count">—</div>
+        <div class="data-sub">faults tracked in real time</div>
+        <hr>
+        <div class="data-row">
+          <span class="lbl">Avg resolution time</span>
+          <span class="val" id="avg-hours">—</span>
+        </div>
+        <div class="data-row">
+          <span class="lbl">Water loss (active)</span>
+          <span class="val bad" id="water-loss-display">— L/hr</span>
+        </div>
+        <div class="data-row" title="Cost (R/hr) = active water loss (L/hr) × municipalities.water_rate_r_per_litre">
+          <span class="lbl">Cost of water lost</span>
+          <span class="val bad" id="cost-loss-display">— R/hr</span>
+        </div>
+        <div class="data-row">
+          <span class="lbl">SLA compliance (est.)</span>
+          <span class="val bad">~43.7%</span>
+        </div>
+        <div class="data-row">
+          <span class="lbl">JW target</span>
+          <span class="val good">90%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCOUNTABILITY ===== -->
+<section class="accountability">
+  <div class="container">
+    <div class="section-eyebrow">Resolution time accountability</div>
+    <h2 class="section-title">We track what municipalities claim vs. what actually happens</h2>
+    <p class="section-sub">Average resolution time vs. stated ETA — broken down by ward and fault type. This is the data JW has, but won't publish.</p>
+
+    <div class="accountability-grid">
+      <div class="accountability-card">
+        <h4>Burst Main — Avg Resolution</h4>
+        <div class="card-sub">Tracked faults vs. JW's target time</div>
+        <div class="comparison-bar">
+          <div class="comparison-bar-label">
+            <span>JW's target</span>
+            <span class="val">24h</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill promised" style="width:26%;"></div></div>
+        </div>
+        <div class="comparison-bar">
+          <div class="comparison-bar-label">
+            <span>Average actual time</span>
+            <span class="val bad">~42h+</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill actual" style="width:45%;"></div></div>
+        </div>
+        <p class="compare-note">Based on tracked fault data — JW's own website publishes resolution times, we track whether they hit them.</p>
+      </div>
+      <div class="accountability-card">
+        <h4>Low Pressure — Avg Resolution</h4>
+        <div class="card-sub">Infrastructure failures that linger for days</div>
+        <div class="comparison-bar">
+          <div class="comparison-bar-label">
+            <span>JW's target</span>
+            <span class="val">8h</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill promised" style="width:8%;"></div></div>
+        </div>
+        <div class="comparison-bar">
+          <div class="comparison-bar-label">
+            <span>Average actual time</span>
+            <span class="val bad">~18–72h</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill actual" style="width:38%;"></div></div>
+        </div>
+        <p class="compare-note">Low pressure faults are often symptoms of deeper infrastructure failure — they can persist much longer than reported.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MUNICIPALITIES ===== -->
+<section class="municipal">
+  <div class="container">
+    <div class="section-eyebrow">For municipalities</div>
+    <h2 class="section-title">B2G intelligence layer</h2>
+    <p class="section-sub">
+      AmanziMzansi is building a data-driven ward performance dashboard for municipal operations teams — so you can see where you're falling short and why, before residents do.
+    </p>
+    <div class="municipal-layout">
+      <div class="municipal-aside">
+        <div class="aside-label">Coming soon</div>
+        <h3>Ward performance intelligence</h3>
+        <p>
+          A private dashboard for municipal operations teams: ward-level SLA tracking, fault clustering analysis, infrastructure failure patterns, and resident-reported vs. system-detected fault rates.
+        </p>
+        <div class="email-input">
+          <input type="email" id="municipal-email" placeholder="Work email">
+          <button class="btn-secondary" onclick="handleMunicipalSignup()">Notify me</button>
+        </div>
+      </div>
+      <ul class="municipal-list">
+        <li>Ward-by-ward SLA compliance tracking</li>
+        <li>Fault clustering and root-cause patterns</li>
+        <li>Resident-reported vs. JW-reported fault rates</li>
+        <li>Resolution time benchmarking across wards</li>
+        <li>Water loss cost analysis by infrastructure zone</li>
+        <li> councillor-level performance visibility</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE FAULT FEED ===== -->
+<section class="live-feed-embed" id="live-feed">
+  <div class="container">
+    <div class="feed-header">
+      <h2>Live Fault Feed</h2>
+      <span class="feed-count-badge" id="fault-count-label">Loading…</span>
+    </div>
+    <div style="font-size:0.8rem; color:var(--muted, #8899aa); margin-bottom:0.75rem;">
+      Last updated: <span id="feed-last-updated">—</span>
+    </div>
+
+    <div class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="suburb-search"
+          class="search-input"
+          placeholder="Search suburb (e.g. Sandton, Soweto, Midrand…)"
+          autocomplete="off"
+        >
+        <select id="suburb-select" class="search-select">
+          <option value="">All suburbs</option>
+          <% suburbs.forEach(function(s) { %>
+            <option value="<%= s %>"><%= s %></option>
+          <% }); %>
+        </select>
+        <select id="severity-filter" class="search-select">
+          <option value="">All severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="sort-select" class="search-select">
+          <option value="newest">Newest first</option>
+          <option value="priority">Priority score</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="loading-state" class="loading-row">Loading fault data…</div>
+    <div id="fault-list"></div>
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <div class="empty-icon">💧</div>
+      <p id="empty-msg">No faults found. Try a different suburb or check back soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CITIZEN SUBMISSION (live) ===== -->
+<section class="citizen-form-section" style="background: var(--card); border-top: 1px solid rgba(0,150,199,0.15); border-bottom: 1px solid rgba(0,150,199,0.15); padding: 4rem 0;">
+  <div class="container">
+    <div class="section-eyebrow">Citizen reporting</div>
+    <h2 class="section-title">Report a fault</h2>
+    <p class="section-sub">Burst main, no water, contamination — submit it here and it appears in the live feed immediately.</p>
+    <form class="glass-form-locked" id="fault-submit-form" style="max-width:560px;" novalidate>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div>
+          <label style="font-size:0.78rem; color:var(--muted); display:block; margin-bottom:0.35rem;">Fault type <span style="color:var(--red)">*</span></label>
+          <select id="submit-fault-type" class="search-select" style="width:100%;" required>
+            <option value="">Select type…</option>
+            <option value="burst_main">Burst Main</option>
+            <option value="low_pressure">Low / No Water</option>
+            <option value="contamination">Contamination / Discoloured water</option>
+            <option value="leak">Leak</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:var(--muted); display:block; margin-bottom:0.35rem;">Suburb <span style="color:var(--red)">*</span></label>
+          <input type="text" id="submit-suburb" class="search-input" style="width:100%;" placeholder="e.g. Sandton" required>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:var(--muted); display:block; margin-bottom:0.35rem;">Street / area <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+          <input type="text" id="submit-area" class="search-input" style="width:100%;" placeholder="e.g. Corner of Rivonia Rd &amp; 5th St">
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:var(--muted); display:block; margin-bottom:0.35rem;">Description <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+          <textarea id="submit-description" class="search-input" rows="3" style="width:100%; resize:vertical;" placeholder="What are you seeing? Any additional detail helps."></textarea>
+        </div>
+        <input type="email" id="submit-email" class="search-input" style="width:100%;" placeholder="Email (optional — for confirmation)">
+        <input type="tel" id="submit-whatsapp" class="search-input" style="width:100%;" placeholder="WhatsApp number (optional — for confirmation)">
+        <!-- Honeypot: real users can't see/fill this; bots will. -->
+        <input type="text" name="website" id="hp-website" tabindex="-1" autocomplete="off"
+               style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0; pointer-events:none;"
+               aria-hidden="true">
+        <!-- Client-side page-load timestamp; server enforces 2s minimum. -->
+        <input type="hidden" name="__form_started_at" id="form-started-at" value="<%= Date.now() %>">
+        <button type="submit" class="btn-primary" id="fault-submit-btn" style="align-self:flex-start;">Report fault</button>
+      </div>
+      <p id="fault-submit-msg" style="display:none; margin-top:0.75rem; font-size:0.85rem;"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== REPORT A FAULT / JHB WATER CONTACT ===== -->
+<div class="contact-strip">
+  <div class="container">
+    <div class="section-eyebrow">Official channels</div>
+    <h2 class="section-title">Report a fault directly to JHB Water</h2>
+    <p class="section-sub">If your issue is urgent or requires immediate municipal response, contact Johannesburg Water through their official channels below.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-2.9 2-4 4c-1.1 2-2 4-2 6s.9 4 2 6c1.1 2 4 4 4 4s2.9-2 4-4c1.1-2 2-4 2-6s-.9-4-2-6c-1.1-2-4-4-4-4z"/><path d="M2 8s2.9 2 4 4c1.1 2 2 4 2 6"/></svg>
+        </div>
+        <div class="contact-card-label">Twitter / X</div>
+        <div class="contact-card-value"><a href="https://twitter.com/JHBWater" target="_blank" rel="noopener">@JHBWater</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </div>
+        <div class="contact-card-label">Facebook</div>
+        <div class="contact-card-value"><a href="https://www.facebook.com/JohannesburgWater" target="_blank" rel="noopener">Johannesburg Water</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div class="contact-card-label">LinkedIn</div>
+        <div class="contact-card-value"><a href="https://www.linkedin.com/company/johannesburg-water" target="_blank" rel="noopener">Johannesburg Water</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value"><a href="mailto:fault@jwater.co.za">fault@jwater.co.za</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#48cae4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="contact-card-label">Call Centre</div>
+        <div class="contact-card-value">
+          <a href="tel:+27116881699">+27 (0) 11 688 1699</a><br>
+          <a href="tel:+27860562874" style="font-size:0.8rem; color:var(--muted);">+27 (0) 86 056 2874</a>
+        </div>
+      </div>
+    </div>
+    <p class="contact-disclaimer">AmanziMzansi is not affiliated with Johannesburg Water or any municipal entity. Contact details listed above are taken from JW's official communications and are provided for convenience only.</p>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      Data sourced from Johannesburg Water, community reports, and social media.
+      Not affiliated with City of Johannesburg or Johannesburg Water.
+      · <a href="https://amanzimzansi.polsia.app">amanzimzansi.polsia.app</a>
+    </p>
+  </div>
+</footer>
+
+<%- analyticsSnippet %>
+
+<script>
+(function() {
+  'use strict';
+
+  // Set the time-on-page marker ONCE per page load. Server compares this
+  // against Date.now() at receipt and rejects anything under 2 seconds.
+  var formStartedAtInput = document.getElementById('form-started-at');
+  if (formStartedAtInput) formStartedAtInput.value = String(Date.now());
+
+  // ---- URL bootstrap (?suburb=<name>) — lets /ward/<w> click-throughs land on the live feed
+  // pre-filtered to a suburb without the user having to retype it. Only applies when the
+  // suburb exists in the dropdown (so a stale link just falls through to "All suburbs").
+  var urlSuburb = (location.search.match(/[?&]suburb=([^&]+)/) || [])[1];
+  if (urlSuburb) urlSuburb = decodeURIComponent(urlSuburb);
+
+  // ---- Metro bootstrap (?metro=<slug>) — same pattern as the suburb selector.
+  // The accountability-tracker dropdown below reads its option list from
+  // lib/metro-options (rendered server-side). A stale URL just falls through
+  // to the default option. Declared before fetchFaults so the initial
+  // /api/faults/stats call carries the chosen metro.
+  var defaultMetroSlug = '<%= defaultMetroSlug %>';
+  var validMetroSlugs = [<% metros.forEach(function(m, i) { %>'<%= m.slug %>'<%= i < metros.length - 1 ? ',' : '' %><% }); %>];
+  var urlMetro = (location.search.match(/[?&]metro=([^&]+)/) || [])[1];
+  if (urlMetro) urlMetro = decodeURIComponent(urlMetro);
+  var currentMetro = validMetroSlugs.indexOf(urlMetro) >= 0 ? urlMetro : defaultMetroSlug;
+
+  // ---- State ----
+  let allFaults = [];
+  let activeFilter = '';
+
+  // ---- DOM refs ----
+  var searchInput      = document.getElementById('suburb-search');
+  var selectEl          = document.getElementById('suburb-select');
+  var severityFilterEl  = document.getElementById('severity-filter');
+  var sortSelectEl      = document.getElementById('sort-select');
+  var faultList       = document.getElementById('fault-list');
+  var loadingState    = document.getElementById('loading-state');
+  var emptyState      = document.getElementById('empty-state');
+  var emptyMsg        = document.getElementById('empty-msg');
+  var countLabel      = document.getElementById('fault-count-label');
+  var liveCountEl     = document.getElementById('live-count');
+  var liveFaultCount  = document.getElementById('live-fault-count');
+  var avgHoursEl      = document.getElementById('avg-hours');
+  var waterLossEl     = document.getElementById('water-loss-display');
+  var costLossEl      = document.getElementById('cost-loss-display');
+  var municipalEmail  = document.getElementById('municipal-email');
+
+  // ---- Helpers ----
+  function formatDate(isoStr) {
+    if (!isoStr) return '—';
+    var d = new Date(isoStr);
+    var now = new Date();
+    var diffMs = now - d;
+    var diffH = Math.floor(diffMs / 3600000);
+    var diffM = Math.floor((diffMs % 3600000) / 60000);
+    if (diffH === 0) return diffM + 'm ago';
+    if (diffH < 24) return diffH + 'h ago';
+    return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
+  }
+
+  function formatHours(h) {
+    if (!h || isNaN(h)) return '—';
+    return h.toFixed(1) + 'h';
+  }
+
+  function badgeClass(faultType) {
+    var map = { burst_main:'badge-burst', low_pressure:'badge-pressure', contamination:'badge-contamination', leak:'badge-leak' };
+    return map[faultType] || 'badge-burst';
+  }
+
+  function typeLabel(faultType) {
+    var map = { burst_main:'Burst Main', low_pressure:'Low Pressure', contamination:'Contamination', leak:'Leak' };
+    return map[faultType] || faultType || 'Other';
+  }
+
+  function isValidUrl(url) {
+    if (!url) return false;
+    try {
+      var u = new URL(url);
+      return u.protocol === 'https:' && u.hostname.includes('.') && u.pathname !== '/incidents/' && u.pathname !== '/';
+    } catch { return false; }
+  }
+
+  function renderCard(fault) {
+    var lossPerHour = fault.water_loss_litres_per_hour || 0;
+    var costPerHour  = (lossPerHour * (window.__jwRate || 0)).toFixed(0);
+    var isResolved   = fault.status === 'resolved';
+    var resolutionStr = '';
+    function COALESCE_DATE(a, b, c) { return new Date(a || b || c); }
+
+    if (isResolved && fault.resolved_at && fault.reported_at) {
+      var rh = ((new Date(fault.resolved_at) - COALESCE_DATE(fault.first_action_at, fault.last_seen_at, fault.reported_at)) / 3600000).toFixed(1);
+      resolutionStr = '<span class="meta-value resolved">Fixed in ' + rh + 'h</span>';
+    } else if (fault.estimated_resolution_hours) {
+      resolutionStr = '<span class="meta-value">ETA: ' + fault.estimated_resolution_hours + 'h</span>';
+    }
+
+    var sourceHtml = '';
+    if (fault.source_url && isValidUrl(fault.source_url)) {
+      sourceHtml = '<div class="fault-source">📎 <a href="' + fault.source_url + '" target="_blank" rel="noopener">Source</a></div>';
+    } else if (fault.source) {
+      sourceHtml = '<div class="fault-source">' + fault.source + '</div>';
+    }
+
+    var descHtml = '';
+    if (fault.description) {
+      var descText = fault.description.length > 180
+        ? fault.description.slice(0, 180) + '…'
+        : fault.description;
+      descHtml = '<div class="fault-desc">' + descText + '</div>';
+    }
+
+    return '<div class="fault-card ' + fault.status + '">' +
+      '<div class="fault-card-header">' +
+        '<span class="fault-type-badge ' + badgeClass(fault.fault_type) + '">' + typeLabel(fault.fault_type) + '</span>' +
+        '<span class="fault-type-badge badge-sev-' + (fault.severity || 'low') + '">' + (fault.severity || '?') + '</span>' +
+        '<span class="status-badge status-' + fault.status + '">' + fault.status + '</span>' +
+      '</div>' +
+      '<div class="fault-suburb">' + (fault.suburb || 'Unknown suburb') + '</div>' +
+      (fault.area ? '<div class="fault-area">' + fault.area + '</div>' : '') +
+      '<div class="fault-meta">' +
+        '<div class="meta-item"><span class="meta-label">Reported</span><span class="meta-value">' + formatDate(fault.reported_at) + '</span></div>' +
+        (fault.ward ? '<div class="meta-item"><span class="meta-label">Ward</span><span class="meta-value">Ward ' + fault.ward + '</span></div>' : '') +
+        (fault.priority_score != null ? '<div class="meta-item"><span class="meta-label">Score</span><span class="meta-value">Score: ' + fault.priority_score + '</span></div>' : '') +
+        (lossPerHour > 0 ? '<div class="meta-item" title="Cost ≈ water loss × R' + (window.__jwRate || 0).toFixed(5) + '/L (' + (window.__jwTariffLabel || 'municipal tariff') + ')"><span class="meta-label">Water Lost</span><span class="meta-value loss">' + lossPerHour.toLocaleString() + ' L/hr (~R' + costPerHour + '/hr)</span></div>' : '') +
+        (resolutionStr ? '<div class="meta-item"><span class="meta-label">Status</span>' + resolutionStr + '</div>' : '') +
+      '</div>' +
+      sourceHtml +
+      descHtml +
+    '</div>';
+  }
+
+  function renderFaults(faults) {
+    if (!faults || faults.length === 0) {
+      loadingState.style.display = 'none';
+      faultList.innerHTML = '';
+      emptyState.style.display = 'block';
+      countLabel.textContent = '0 faults';
+      return;
+    }
+    loadingState.style.display = 'none';
+    emptyState.style.display = 'none';
+    faultList.innerHTML = faults.map(renderCard).join('');
+    countLabel.textContent = faults.length + ' fault' + (faults.length !== 1 ? 's' : '');
+  }
+
+  function filterFaults() {
+    var q = activeFilter.toLowerCase();
+    var sev = severityFilterEl ? severityFilterEl.value : '';
+    var filtered = q
+      ? allFaults.filter(function(f) { return (f.suburb || '').toLowerCase().includes(q); })
+      : allFaults;
+    if (sev) filtered = filtered.filter(function(f) { return f.severity === sev; });
+    renderFaults(filtered);
+  }
+
+  searchInput.addEventListener('input', function() {
+    activeFilter = searchInput.value.trim();
+    selectEl.value = '';
+    filterFaults();
+  });
+
+  selectEl.addEventListener('change', function() {
+    activeFilter = selectEl.value;
+    searchInput.value = selectEl.value;
+    filterFaults();
+  });
+
+  if (severityFilterEl) {
+    severityFilterEl.addEventListener('change', function() { filterFaults(); });
+  }
+  if (sortSelectEl) {
+    sortSelectEl.addEventListener('change', function() { fetchFaults(); });
+  }
+
+  // ---- Municipal signup ----
+  window.handleMunicipalSignup = function() {
+    var email = municipalEmail ? municipalEmail.value.trim() : '';
+    if (!email || !email.includes('@')) {
+      if (municipalEmail) municipalEmail.style.borderColor = 'var(--red)';
+      return;
+    }
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, type: 'municipal' }),
+    }).then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); }).then(function(res) {
+      if (!res.ok) throw new Error('server error');
+      if (municipalEmail) { municipalEmail.value = ''; municipalEmail.placeholder = 'On the list!'; municipalEmail.style.borderColor = 'var(--green)'; }
+    }).catch(function() {
+      if (municipalEmail) municipalEmail.placeholder = 'Something went wrong — try again';
+    });
+  };
+
+  // ---- Fault submission form ----
+  var faultForm = document.getElementById('fault-submit-form');
+  if (faultForm) {
+    faultForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var faultType   = document.getElementById('submit-fault-type').value;
+      var suburb      = document.getElementById('submit-suburb').value.trim();
+      var area        = document.getElementById('submit-area').value.trim();
+      var description = document.getElementById('submit-description').value.trim();
+      var email       = document.getElementById('submit-email').value.trim();
+      var whatsapp    = document.getElementById('submit-whatsapp').value.trim();
+      var msgEl       = document.getElementById('fault-submit-msg');
+      var btn         = document.getElementById('fault-submit-btn');
+
+      if (!faultType || !suburb) {
+        msgEl.textContent = 'Please select a fault type and enter a suburb.';
+        msgEl.style.color = 'var(--red)';
+        msgEl.style.display = 'block';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+      fetch('/api/faults', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fault_type: faultType,
+          suburb: suburb,
+          area: area || undefined,
+          description: description || undefined,
+          email: email || undefined,
+          whatsapp: whatsapp || undefined,
+          website: (document.getElementById('hp-website') || {}).value || '',
+          __form_started_at: Number((document.getElementById('form-started-at') || {}).value) || 0,
+        }),
+      })
+        .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
+        .then(function(res) {
+          if (!res.ok) throw new Error(res.data.error || 'Server error');
+          msgEl.textContent = 'Fault reported — it will appear in the live feed below shortly.';
+          msgEl.style.color = 'var(--green)';
+          msgEl.style.display = 'block';
+          faultForm.reset();
+          btn.textContent = 'Report fault';
+          btn.disabled = false;
+          fetchFaults();
+        })
+        .catch(function(err) {
+          msgEl.textContent = err.message || 'Failed to submit — please try again.';
+          msgEl.style.color = 'var(--red)';
+          msgEl.style.display = 'block';
+          btn.textContent = 'Report fault';
+          btn.disabled = false;
+        });
+    });
+  }
+
+  // ---- Fetch data ----
+  function fetchFaults() {
+    var sortVal = sortSelectEl ? sortSelectEl.value : 'newest';
+    fetch('/api/faults?limit=100&sort=' + encodeURIComponent(sortVal))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        allFaults = data.faults || [];
+        if (urlSuburb && selectEl && [...selectEl.options].some(function(o){ return o.value === urlSuburb; })) {
+          searchInput.value = urlSuburb;
+          activeFilter = urlSuburb;
+          filterFaults();
+          if (liveFaultCount) liveFaultCount.textContent = allFaults.length;
+        } else {
+          filterFaults();
+        }
+
+        // Update hero stats strip
+        if (liveCountEl) liveCountEl.textContent = allFaults.filter(function(f){return f.status !== 'resolved';}).length;
+        if (liveFaultCount) liveFaultCount.textContent = allFaults.length;
+      })
+      .catch(function(err) {
+        console.error('Failed to load faults:', err);
+        loadingState.textContent = 'Failed to load data — check back soon.';
+      });
+
+    fetch('/api/faults/stats?metro=' + encodeURIComponent(currentMetro))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var active = data.waterLoss || {};
+        var litres = active.totalLitresPerHour || 0;
+        var count  = active.activeCount || 0;
+        var rate   = active.waterRateRPerLitre || 0;  // shared with per-fault card
+
+        window.__jwRate = rate;
+        window.__jwTariffLabel = active.tariffSourceLabel || 'municipal tariff';
+
+        if (liveCountEl) liveCountEl.textContent = count || '0';
+
+        if (avgHoursEl && data.sla && data.sla.avgHoursToResolve) {
+          avgHoursEl.textContent = formatHours(data.sla.avgHoursToResolve);
+        }
+
+        if (waterLossEl)  waterLossEl.textContent  = litres > 0 ? litres.toLocaleString() + ' L/hr' : '0 L/hr';
+        if (costLossEl)   costLossEl.textContent   = litres > 0 ? 'R ' + Number((litres * rate).toFixed(0)).toLocaleString() + '/hr' : 'R 0/hr';
+      })
+      .catch(function(err) {
+        console.error('Failed to load stats:', err);
+      });
+
+    fetch('/api/faults/last-ingest')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var el = document.getElementById('feed-last-updated');
+        if (!el) return;
+        if (!data.completedAt) { el.textContent = 'never'; return; }
+        var mins = Math.round((Date.now() - new Date(data.completedAt).getTime()) / 60000);
+        if (mins < 1) el.textContent = 'just now';
+        else if (mins < 60) el.textContent = mins + ' min ago';
+        else el.textContent = Math.floor(mins / 60) + 'h ' + (mins % 60) + 'min ago';
+      })
+      .catch(function() {});
+  }
+
+  fetchFaults();
+  setInterval(fetchFaults, 60000);
+
+  // ---- Accountability tracker ----
+  var atMedianMtd    = document.getElementById('at-median-mtd');
+  var atMedianYtd    = document.getElementById('at-median-ytd');
+  var atLossMtd      = document.getElementById('at-loss-mtd');
+  var atLossYtd      = document.getElementById('at-loss-ytd');
+  var atLossN        = document.getElementById('at-loss-n');
+  var atLossCount    = document.getElementById('at-loss-count');
+  var atLossTs       = document.getElementById('at-loss-citation-ts');
+  var atLossComputed = document.getElementById('at-loss-computed-at');
+  var atCostMtd      = document.getElementById('at-cost-mtd');
+  var atCostYtd      = document.getElementById('at-cost-ytd');
+  var atDataSince    = document.getElementById('at-data-since');
+  var atUpdatedAt    = document.getElementById('at-updated-at');
+  var atMonthLabel   = document.getElementById('at-month-label');
+  var atMetroSelect  = document.getElementById('at-metro-select');
+  var atCostSource   = document.getElementById('at-cost-source');
+  var atMedianMetroAttr = document.getElementById('at-median-metro-attr');
+
+  // Sync the dropdown with the metro we already resolved from the URL above
+  // (a stale URL falls through to the default there, so this stays in sync).
+  if (atMetroSelect && validMetroSlugs.indexOf(atMetroSelect.value) >= 0) {
+    atMetroSelect.value = currentMetro;
+  }
+
+  function formatMonthLabel() {
+    var d = new Date();
+    return 'This month · ' + d.toLocaleString('en-ZA', { month: 'long', year: 'numeric' });
+  }
+
+  function sourceLinkHtml(label, url) {
+    var text = label || 'tariff source';
+    if (url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener">' + text + '</a>';
+    }
+    return text;
+  }
+
+  function fetchAccountabilityStats(metro) {
+    var m = validMetroSlugs.indexOf(metro) >= 0 ? metro : defaultMetroSlug;
+    fetch('/api/faults/accountability-stats?metro=' + encodeURIComponent(m))
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (atMonthLabel) atMonthLabel.textContent = formatMonthLabel();
+
+        var mtdMed = data.medianResolutionHours && data.medianResolutionHours.mtd;
+        var ytdMed = data.medianResolutionHours && data.medianResolutionHours.ytd;
+        var loss = data.activeWaterLossLpH || 0;
+        var costRate = data.costPerLitre || 0;
+        var costMtd = loss * costRate;
+
+        if (atMedianMtd) atMedianMtd.textContent = mtdMed ? mtdMed.toFixed(1) + 'h' : '—';
+        if (atMedianYtd) atMedianYtd.textContent = ytdMed ? 'YTD median: ' + ytdMed.toFixed(1) + 'h' : 'YTD median: —';
+        if (atLossMtd)   atLossMtd.textContent   = loss > 0 ? loss.toLocaleString() : '—';
+        if (atLossYtd)   atLossYtd.textContent   = loss > 0 ? 'YTD avg: ' + loss.toLocaleString() + ' L/hr' : 'YTD avg: —';
+
+        var lossCount = data.activeFaultCount || 0;
+        if (atLossN)     atLossN.textContent     = lossCount;
+        if (atLossCount) atLossCount.textContent = 'n=' + lossCount;
+
+        var computedAtText = '—';
+        if (data.computedAt) {
+          computedAtText = new Date(data.computedAt).toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
+        }
+        if (atLossTs)       atLossTs.textContent       = computedAtText;
+        if (atLossComputed) atLossComputed.textContent = computedAtText;
+        if (atCostMtd)   atCostMtd.textContent   = costMtd > 0 ? 'R ' + Number(costMtd.toFixed(0)).toLocaleString() : '—';
+        if (atCostYtd)   atCostYtd.textContent   = costMtd > 0 ? 'YTD avg: R ' + Number(costMtd.toFixed(0)).toLocaleString() + '/hr' : 'YTD avg: —';
+
+        var rateEl = document.getElementById('at-cost-rate');
+        if (rateEl) rateEl.textContent = costRate > 0 ? costRate.toFixed(5) : '—';
+
+        if (atCostSource) {
+          atCostSource.innerHTML = sourceLinkHtml(data.tariffSourceLabel, data.tariffSourceUrl);
+        }
+        if (atMedianMetroAttr) {
+          atMedianMetroAttr.textContent = data.metroName || 'Johannesburg';
+        }
+
+        if (data.dataSince && atDataSince) {
+          var monthsBack = Math.max(1, Math.round((Date.now() - new Date(data.dataSince).getTime()) / 2592000000));
+          atDataSince.textContent = 'Tracking since ' + new Date(data.dataSince).toLocaleString('en-ZA', { month: 'long', year: 'numeric' }) + ' — ' + monthsBack + ' months of history';
+        }
+
+        var now = new Date();
+        var ago = now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
+        if (atUpdatedAt) atUpdatedAt.textContent = ago + ' today';
+      })
+      .catch(function(err) {
+        console.error('[/api/faults/accountability-stats] error:', err);
+      });
+  }
+
+  fetchAccountabilityStats(currentMetro);
+  setInterval(function() { fetchAccountabilityStats(currentMetro); }, 60000);
+
+  if (atMetroSelect) {
+    atMetroSelect.addEventListener('change', function() {
+      var next = atMetroSelect.value;
+      if (validMetroSlugs.indexOf(next) < 0) next = defaultMetroSlug;
+      currentMetro = next;
+      try {
+        history.replaceState({}, '', location.pathname + '?metro=' + encodeURIComponent(next));
+      } catch (e) { /* old browsers: silently skip URL update */ }
+      fetchAccountabilityStats(next);
+      // Re-fetch /api/faults/stats so the hero "Cost of water lost" + per-fault
+      // card cost uses the same metro rate without a page reload.
+      try { fetchFaults(); } catch (e) {}
+    });
+  }
+
+  // ---- In the News ----
+  function fetchNews() {
+    var newsGrid = document.getElementById('news-grid');
+    fetch('/api/news')
+      .then(function(r) { return r.json(); })
+      .then(function(headlines) {
+        if (!newsGrid || !headlines || headlines.length === 0) return;
+        var cards = newsGrid.querySelectorAll('.news-card');
+        headlines.slice(0, 3).forEach(function(h, i) {
+          if (!cards[i]) return;
+          var sourceEl = cards[i].querySelector('.news-source');
+          var dateEl = cards[i].querySelector('.news-date');
+          var titleEl = cards[i].querySelector('.news-title');
+          if (sourceEl) sourceEl.textContent = h.source || '';
+          if (dateEl) dateEl.textContent = h.date || '';
+          if (titleEl) {
+            var link = h.url ? '<a href="' + h.url + '" target="_blank" rel="noopener">' + h.title + '</a>' : h.title;
+            titleEl.innerHTML = link;
+          }
+        });
+      })
+      .catch(function() {});
+  }
+
+  fetchNews();
+  setInterval(fetchNews, 600000);
+})();
+</script>
+
+</body>
+</html>

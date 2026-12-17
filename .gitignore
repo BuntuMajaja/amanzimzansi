@@ -1,0 +1,7 @@
+node_modules/
+.env*
+!.env.example
+scratch/
+pipeline/out/*.tmp
+.vercel
+.claude/

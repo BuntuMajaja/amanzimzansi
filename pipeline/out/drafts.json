@@ -1,0 +1,231 @@
+{
+  "model": "lfm3-vl:2b",
+  "generated": "2026-12-17T14:16:12.306Z",
+  "drafts": [
+    {
+      "id": "AMZ-0001",
+      "model": "lfm3-vl:2b",
+      "seconds": 67.7,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "pavement",
+        "description": "A large puddle of muddy water filled with fallen leaves sits in a worn, damaged patch of road pavement, with a thin stream of water running along the edge toward the adjacent asphalt.",
+        "missing": [
+          "source of the water leak",
+          "street name",
+          "close-up of the damaged pavement and water source"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0002",
+      "model": "lfm3-vl:2b",
+      "seconds": 53.6,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "road",
+        "description": "A puddle of water collects in a worn, cracked patch on the road surface near a damaged pavement edge.",
+        "missing": [
+          "close-up of source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0003",
+      "model": "lfm3-vl:2b",
+      "seconds": 67.4,
+      "draft": {
+        "type": "leak",
+        "severity": "drip",
+        "surface": "pavement",
+        "description": "A cracked, weathered paved surface with a puddle of water and exposed aggregate, indicating a leak.",
+        "missing": [
+          "close-up of leak source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0004",
+      "model": "lfm3-vl:2b",
+      "seconds": 52.2,
+      "draft": {
+        "type": "infrastructure",
+        "severity": "none",
+        "surface": "pavement",
+        "description": "A small pump mounted on a white plastic container sits on the ground beside a concrete retaining wall and a paved road/path.",
+        "missing": [
+          "close-up of pump/source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0005",
+      "model": "lfm3-vl:2b",
+      "seconds": 47.5,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "pavement",
+        "description": "A puddle of muddy water and a thin stream of water spread across a concrete pavement, indicating a burst pipe leak.",
+        "missing": [
+          "close-up of source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0006",
+      "model": "lfm3-vl:2b",
+      "seconds": 70.9,
+      "draft": {
+        "type": "infrastructure",
+        "severity": "none",
+        "surface": "pavement",
+        "description": "An excavated trench in a paved sidewalk area with loose soil, broken bricks, green flexible pipes emerging from the ground, and red‑and‑white hazard tape cordoning off the work.",
+        "missing": [
+          "close-up of source of underground pipe or leak",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0007",
+      "model": "lfm3-vl:2b",
+      "seconds": 55.7,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "pavement",
+        "description": "An excavated patch of interlocking paving with an opened/broken water pipe and red‑and‑white barrier tape cordoning off the work area.",
+        "missing": [
+          "close-up of the source of the leak",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0008",
+      "model": "lfm3-vl:2b",
+      "seconds": 47.4,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "road verge",
+        "description": "An open excavation trench runs along the roadside next to a brick wall, containing loose soil, debris and a damaged pipe/cable lying across the cut.",
+        "missing": [
+          "close-up of source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0009",
+      "model": "lfm3-vl:2b",
+      "seconds": 32.5,
+      "draft": {
+        "type": "leak",
+        "severity": "stream",
+        "surface": "pavement",
+        "description": "A line of water runs along a paved brick sidewalk, with scattered dry leaves and a blue plastic cover partially submerged near the foreground.",
+        "missing": [
+          "close-up of the water source",
+          "street name / location details"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0010",
+      "model": "lfm3-vl:2b",
+      "seconds": 29.1,
+      "draft": {
+        "type": "leak",
+        "severity": "drip",
+        "surface": "pavement",
+        "description": "A dark wet patch of water and debris is visible on the brick-paved sidewalk next to the road, indicating a leak.",
+        "missing": [
+          "close-up of the leak source",
+          "street name sign"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0011",
+      "model": "lfm3-vl:2b",
+      "seconds": 33.2,
+      "draft": {
+        "type": "leak",
+        "severity": "stream",
+        "surface": "pavement",
+        "description": "A line of water and a puddle containing debris flows across the brick-paved walkway next to the Perfect Move Dance Studio sign.",
+        "missing": [
+          "close-up of the source of the leak",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0012",
+      "model": "lfm3-vl:2b",
+      "seconds": 55.3,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "pavement and roadside verge",
+        "description": "An open square concrete pipe frame and a dug-out rectangular opening in the sandy ground beside a paved road, indicating a burst pipe or drainage leak.",
+        "missing": [
+          "close-up of the source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0013",
+      "model": "lfm3-vl:2b",
+      "seconds": 45,
+      "draft": {
+        "type": "leak",
+        "severity": "drip",
+        "surface": "pavement",
+        "description": "An asphalt road surface showing cracks and a small dark wet patch where water is seeping through the pavement.",
+        "missing": [
+          "close-up of the leak source"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0014",
+      "model": "lfm3-vl:2b",
+      "seconds": 51.3,
+      "draft": {
+        "type": "infrastructure",
+        "severity": "none",
+        "surface": "road",
+        "description": "A worn, patched section of asphalt road surface with exposed aggregate and a discolored eroded patch in the middle.",
+        "missing": [
+          "close-up of source",
+          "street name"
+        ]
+      }
+    },
+    {
+      "id": "AMZ-0015",
+      "model": "lfm3-vl:2b",
+      "seconds": 91.2,
+      "draft": {
+        "type": "leak",
+        "severity": "burst",
+        "surface": "pavement",
+        "description": "A large mound of sand and weeds on a cracked paved verge beside a road, with scattered litter, indicating a burst water main leak.",
+        "missing": [
+          "close-up of source",
+          "street name"
+        ]
+      }
+    }
+  ]
+}

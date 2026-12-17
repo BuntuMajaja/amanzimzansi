@@ -1,0 +1,284 @@
+/* AmanziMzansi — JHB Water Fault Aggregator Styles */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --water-blue: #0077B6;
+  --water-blue-dark: #005F96;
+  --water-blue-light: #90E0EF;
+  --sky: #CAF0F8;
+  --concrete: #E9E9E1;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --alert: #D62828;
+  --amber: #E9C46A;
+  --resolved: #2D6A4F;
+  --bg: #F5F5F0;
+  --card: #FFFFFF;
+  --border: #D4D4C8;
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ---- Layout ---- */
+.container { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+/* ---- Header ---- */
+.site-header {
+  background: var(--water-blue);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 12px rgba(0,119,182,0.3);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.5px; }
+.logo span { color: var(--water-blue-light); }
+.tagline { font-size: 0.8rem; opacity: 0.8; }
+.live-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: #51cf66;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ---- SLA Banner ---- */
+.sla-banner {
+  background: var(--sky);
+  border-bottom: 3px solid var(--water-blue);
+  padding: 1rem 0;
+}
+.sla-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.sla-stat {
+  text-align: center;
+  padding: 0.75rem 1rem;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+}
+.sla-stat .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+.sla-stat .value { font-size: 1.6rem; font-weight: 800; color: var(--ink); line-height: 1; }
+.sla-stat .value.target { color: var(--water-blue); }
+.sla-stat .value.worst { color: var(--alert); }
+.sla-stat .sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+.sla-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-top: 0.35rem;
+}
+.sla-pill.bad { background: #FFE0E0; color: var(--alert); }
+.sla-pill.good { background: #D8F3DC; color: var(--resolved); }
+
+/* ---- Water Loss Ticker ---- */
+.water-ticker {
+  background: var(--water-blue);
+  color: white;
+  padding: 0.65rem 0;
+  text-align: center;
+}
+.water-ticker .ticker-inner { display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.water-ticker .ticker-label { font-size: 0.8rem; opacity: 0.85; font-weight: 500; }
+.water-ticker .ticker-value { font-size: 1.5rem; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; }
+.water-ticker .ticker-sub { font-size: 0.7rem; opacity: 0.7; }
+
+/* ---- Search Bar ---- */
+.search-section { padding: 1rem 0 0.5rem; }
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.search-input {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  background: var(--card);
+  transition: border-color 0.15s;
+}
+.search-input:focus { outline: none; border-color: var(--water-blue); }
+.search-select {
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: var(--font);
+  background: var(--card);
+  cursor: pointer;
+}
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  background: var(--water-blue-light);
+  color: var(--water-blue-dark);
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+  font-weight: 600;
+}
+.filter-badge button { background: none; border: none; cursor: pointer; padding: 0; font-size: 1rem; line-height: 1; color: var(--water-blue-dark); }
+
+/* ---- Fault Feed ---- */
+.fault-feed { padding: 1rem 0 2rem; }
+.feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.feed-header h2 { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.fault-count { font-size: 0.8rem; color: var(--muted); }
+
+.fault-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.75rem;
+  border-left: 4px solid var(--border);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.fault-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.fault-card.reported { border-left-color: var(--alert); }
+.fault-card.attending { border-left-color: var(--water-blue); }
+.fault-card.resolved { border-left-color: var(--resolved); }
+.fault-card.unknown { border-left-color: var(--muted); }
+
+.fault-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.5rem; }
+.fault-type-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-burst { background: #FFE0E0; color: var(--alert); }
+.badge-pressure { background: #FFF3CD; color: #856404; }
+.badge-contamination { background: #E0E7FF; color: #3730A3; }
+.badge-leak { background: var(--sky); color: var(--water-blue-dark); }
+.badge-other { background: var(--concrete); color: var(--ink); }
+
+.status-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.status-reported { background: #FFE0E0; color: var(--alert); }
+.status-attending { background: var(--sky); color: var(--water-blue-dark); }
+.status-resolved { background: #D8F3DC; color: var(--resolved); }
+.status-unknown { background: var(--concrete); color: var(--muted); }
+
+.fault-suburb { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.fault-area { font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; }
+
+.fault-meta { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.65rem; }
+.meta-item { display: flex; flex-direction: column; }
+.meta-item .meta-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.meta-item .meta-value { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.meta-item .meta-value.loss { color: var(--alert); }
+.meta-item .meta-value.resolved { color: var(--resolved); }
+
+.fault-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.4; }
+
+.fault-source { font-size: 0.72rem; color: var(--muted); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.3rem; }
+.fault-source a { color: var(--water-blue); }
+
+/* ---- Empty State ---- */
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+.empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.4; }
+.empty-state p { font-size: 0.95rem; }
+
+/* ---- Citizen Form CTA (Coming Soon) ---- */
+.citizen-cta {
+  background: var(--concrete);
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+.citizen-cta .cta-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--ink);
+  color: white;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.75rem;
+}
+.citizen-cta h3 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.35rem; }
+.citizen-cta p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+.cta-search-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--water-blue);
+  color: white;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.cta-search-link:hover { background: var(--water-blue-dark); }
+
+/* ---- Loading ---- */
+.loading-row { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--ink);
+  color: #888;
+  padding: 1.25rem 0;
+  font-size: 0.78rem;
+  text-align: center;
+}
+.site-footer a { color: var(--water-blue-light); text-decoration: none; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .sla-grid { grid-template-columns: 1fr 1fr; }
+  .sla-grid > :last-child { grid-column: 1 / -1; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .water-ticker .ticker-inner { gap: 1rem; }
+  .fault-meta { gap: 0.75rem; }
+}

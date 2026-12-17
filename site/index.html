@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AmanziMzansi · Community water reports</title>
+<meta name="description" content="Youth-verified water leak reports, captured offline and checked by people before they reach the city.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=0.2.0">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="drop" aria-hidden="true"></span>
+    <div>
+      <h1>AmanziMzansi</h1>
+      <p class="sub" id="area">Community water reports</p>
+    </div>
+    <span class="demo" title="Illustrative data from a demo walk">Demo</span>
+  </div>
+  <nav class="links">
+    <a href="#how">How it works</a>
+    <a href="https://github.com/" id="repo-link" target="_blank" rel="noopener">Source</a>
+  </nav>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<main class="layout">
+  <div class="mapwrap"><div id="map"></div></div>
+  <aside class="panel">
+    <div class="filters" id="filters"></div>
+    <ul class="list" id="list"></ul>
+  </aside>
+</main>
+
+<section class="how" id="how">
+  <h2>From a voice note on the pavement to a fixed pipe</h2>
+  <ol class="steps">
+    <li><b>Capture offline.</b> A trained local reporter photographs the fault and records a short voice note. The phone stores it until there is signal.</li>
+    <li><b>Draft on the device.</b> A small vision model running locally, with no cloud and no data fees, drafts the report: type, severity and what is still missing.</li>
+    <li><b>A person verifies.</b> A second reporter confirms or corrects every draft. Nothing reaches the city unchecked.</li>
+    <li><b>Refer and track.</b> Verified reports go to Johannesburg Water and the ward councillor. The community keeps the record of what was repaired and how long it took.</li>
+  </ol>
+  <p class="fine">Severity is a visual class only: drip, stream or burst. The toolkit never claims to measure flow from a photo. Code is Apache-2.0. The community steward group decides what data is published.</p>
+</section>
+
+<footer class="foot">AmanziMzansi v0.2.0 · built by VULA AI · open source</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="detail"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js?v=0.2.0"></script>
+</body>
+</html>

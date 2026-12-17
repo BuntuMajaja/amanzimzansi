@@ -1,0 +1,370 @@
+{
+  "area": "Parkhurst, Parktown North and Rosebank, Johannesburg",
+  "generated": "2026-12-17T14:16:12.741Z",
+  "version": "0.2.0",
+  "reports": [
+    {
+      "id": "AMZ-0001",
+      "photos": [
+        "r01-a.jpg"
+      ],
+      "time": "2026-12-17T09:04:00+02:00",
+      "lat": -26.1382,
+      "lon": 28.01328,
+      "street": "4th Avenue, Parkhurst",
+      "type": "leak",
+      "severity": "stream",
+      "surface": "pavement",
+      "status": "referred",
+      "note": "Water rising through a broken pavement and running along the kerb into the road.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 67.7,
+        "type": "leak",
+        "severity": "burst",
+        "description": "A large puddle of muddy water filled with fallen leaves sits in a worn, damaged patch of road pavement, with a thin stream of water running along the edge toward the adjacent asphalt.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0002",
+      "photos": [
+        "r02-a.jpg",
+        "r02-b.jpg"
+      ],
+      "time": "2026-12-17T09:18:00+02:00",
+      "lat": -26.14085,
+      "lon": 28.0154,
+      "street": "Jan Smuts Avenue service road",
+      "type": "leak",
+      "severity": "drip",
+      "surface": "pavement at driveway",
+      "status": "verified",
+      "note": "Small seep pooling at a driveway entrance. Ground is wet around a sunken patch.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 53.6,
+        "type": "leak",
+        "severity": "burst",
+        "description": "A puddle of water collects in a worn, cracked patch on the road surface near a damaged pavement edge.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0003",
+      "photos": [
+        "r03-a.jpg"
+      ],
+      "time": "2026-12-17T09:27:00+02:00",
+      "lat": -26.14322,
+      "lon": 28.01728,
+      "street": "Bompas Road, Parktown North",
+      "type": "leak",
+      "severity": "drip",
+      "surface": "pavement",
+      "status": "verified",
+      "note": "Shallow pool beside a cracked pavement slab. Resident has left a container beside it.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 67.4,
+        "type": "leak",
+        "severity": "drip",
+        "description": "A cracked, weathered paved surface with a puddle of water and exposed aggregate, indicating a leak.",
+        "agreed": true
+      }
+    },
+    {
+      "id": "AMZ-0004",
+      "photos": [
+        "r04-a.jpg"
+      ],
+      "time": "2026-12-17T09:36:00+02:00",
+      "lat": -26.14358,
+      "lon": 28.01892,
+      "street": "7th Avenue, Parktown North",
+      "type": "leak",
+      "severity": "stream",
+      "surface": "pavement",
+      "status": "referred",
+      "note": "Steady flow into a dug-out pit next to a wall. Resident is filling containers from it.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 52.2,
+        "type": "infrastructure",
+        "severity": "none",
+        "description": "A small pump mounted on a white plastic container sits on the ground beside a concrete retaining wall and a paved road/path.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0005",
+      "photos": [
+        "r05-a.jpg"
+      ],
+      "time": "2026-12-17T09:44:00+02:00",
+      "lat": -26.1439,
+      "lon": 28.02091,
+      "street": "3rd Avenue, Parktown North",
+      "type": "leak",
+      "severity": "stream",
+      "surface": "kerb and road edge",
+      "status": "referred",
+      "note": "Clear water running along the kerb for about 20 m. Source is a broken pavement edge near a gate.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 47.5,
+        "type": "leak",
+        "severity": "burst",
+        "description": "A puddle of muddy water and a thin stream of water spread across a concrete pavement, indicating a burst pipe leak.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0006",
+      "photos": [
+        "r06-a.jpg"
+      ],
+      "time": "2026-12-17T09:52:00+02:00",
+      "lat": -26.1447,
+      "lon": 28.02345,
+      "street": "Tyrwhitt Avenue, Rosebank",
+      "type": "leak",
+      "severity": "burst",
+      "surface": "pavement excavation",
+      "status": "repair_in_progress",
+      "note": "Burst main exposed in an open excavation. Taped off and coned. Pipe still visible.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 70.9,
+        "type": "infrastructure",
+        "severity": "none",
+        "description": "An excavated trench in a paved sidewalk area with loose soil, broken bricks, green flexible pipes emerging from the ground, and red‑and‑white hazard tape cordoning off the work.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0007",
+      "photos": [
+        "r07-a.jpg"
+      ],
+      "time": "2026-12-17T10:01:00+02:00",
+      "lat": -26.14469,
+      "lon": 28.0246,
+      "street": "Tyrwhitt Avenue, Rosebank",
+      "type": "leak",
+      "severity": "burst",
+      "surface": "pavement excavation",
+      "status": "repair_in_progress",
+      "note": "Second excavation on the same block. Exposed pipe, tape and cones, paving lifted.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 55.7,
+        "type": "leak",
+        "severity": "burst",
+        "description": "An excavated patch of interlocking paving with an opened/broken water pipe and red‑and‑white barrier tape cordoning off the work area.",
+        "agreed": true
+      }
+    },
+    {
+      "id": "AMZ-0008",
+      "photos": [
+        "r08-a.jpg",
+        "r08-b.jpg"
+      ],
+      "time": "2026-12-17T10:09:00+02:00",
+      "lat": -26.14478,
+      "lon": 28.0271,
+      "street": "Cradock Avenue, Rosebank",
+      "type": "hazard",
+      "severity": "none",
+      "surface": "verge trench",
+      "status": "referred",
+      "note": "Trench along the verge left open after a repair. Tape is down and rubble is in the hole. Trip hazard for pedestrians.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 47.4,
+        "type": "leak",
+        "severity": "burst",
+        "description": "An open excavation trench runs along the roadside next to a brick wall, containing loose soil, debris and a damaged pipe/cable lying across the cut.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0009",
+      "photos": [
+        "r09-a.jpg"
+      ],
+      "time": "2026-12-17T10:16:00+02:00",
+      "lat": -26.14485,
+      "lon": 28.03033,
+      "street": "Baker Street, Rosebank",
+      "type": "leak",
+      "severity": "stream",
+      "surface": "paved sidewalk",
+      "status": "verified",
+      "note": "Water trailing across paving from a meter box lid towards the road.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 32.5,
+        "type": "leak",
+        "severity": "stream",
+        "description": "A line of water runs along a paved brick sidewalk, with scattered dry leaves and a blue plastic cover partially submerged near the foreground.",
+        "agreed": true
+      }
+    },
+    {
+      "id": "AMZ-0010",
+      "photos": [
+        "r10-a.jpg"
+      ],
+      "time": "2026-12-17T10:22:00+02:00",
+      "lat": -26.14501,
+      "lon": 28.03373,
+      "street": "Baker Street, Rosebank",
+      "type": "leak",
+      "severity": "drip",
+      "surface": "paved corner",
+      "status": "verified",
+      "note": "Wet patch spreading over the paving at a street corner, beside a pole.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 29.1,
+        "type": "leak",
+        "severity": "drip",
+        "description": "A dark wet patch of water and debris is visible on the brick-paved sidewalk next to the road, indicating a leak.",
+        "agreed": true
+      }
+    },
+    {
+      "id": "AMZ-0011",
+      "photos": [
+        "r11-a.jpg"
+      ],
+      "time": "2026-12-17T10:29:00+02:00",
+      "lat": -26.1454,
+      "lon": 28.0356,
+      "street": "Keyes Avenue, Rosebank",
+      "type": "leak",
+      "severity": "stream",
+      "surface": "paved sidewalk",
+      "status": "verified",
+      "note": "Thin stream running down the sidewalk from a meter box.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 33.2,
+        "type": "leak",
+        "severity": "stream",
+        "description": "A line of water and a puddle containing debris flows across the brick-paved walkway next to the Perfect Move Dance Studio sign.",
+        "agreed": true
+      }
+    },
+    {
+      "id": "AMZ-0012",
+      "photos": [
+        "r12-a.jpg",
+        "r12-b.jpg"
+      ],
+      "time": "2026-12-17T10:38:00+02:00",
+      "lat": -26.14571,
+      "lon": 28.03744,
+      "street": "Jellicoe Avenue, Rosebank",
+      "type": "infrastructure",
+      "severity": "none",
+      "surface": "verge",
+      "status": "referred",
+      "note": "Two meter boxes dug up with lids missing. Exposed fittings at risk of damage and theft.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 55.3,
+        "type": "leak",
+        "severity": "burst",
+        "description": "An open square concrete pipe frame and a dug-out rectangular opening in the sandy ground beside a paved road, indicating a burst pipe or drainage leak.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0013",
+      "photos": [
+        "r13-a.jpg"
+      ],
+      "time": "2026-12-17T10:44:00+02:00",
+      "lat": -26.1441,
+      "lon": 28.0288,
+      "street": "Bath Avenue, Rosebank",
+      "type": "not_water",
+      "severity": "none",
+      "surface": "road",
+      "status": "closed",
+      "note": "Old road patch from a past repair. Dry. Logged and closed, not a water fault.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 45,
+        "type": "leak",
+        "severity": "drip",
+        "description": "An asphalt road surface showing cracks and a small dark wet patch where water is seeping through the pavement.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0014",
+      "photos": [
+        "r14-a.jpg"
+      ],
+      "time": "2026-12-17T10:47:00+02:00",
+      "lat": -26.1425,
+      "lon": 28.0223,
+      "street": "2nd Avenue, Parktown North",
+      "type": "not_water",
+      "severity": "none",
+      "surface": "road",
+      "status": "closed",
+      "note": "Pothole with sand fill. Dry. Passed to the roads agency, not a water fault.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 51.3,
+        "type": "infrastructure",
+        "severity": "none",
+        "description": "A worn, patched section of asphalt road surface with exposed aggregate and a discolored eroded patch in the middle.",
+        "agreed": false
+      }
+    },
+    {
+      "id": "AMZ-0015",
+      "photos": [
+        "r15-a.jpg"
+      ],
+      "time": "2026-12-17T10:52:00+02:00",
+      "lat": -26.1452,
+      "lon": 28.032,
+      "street": "Baker Street, Rosebank",
+      "type": "not_water",
+      "severity": "none",
+      "surface": "verge",
+      "status": "closed",
+      "note": "Builder's sand pile on the verge. No water. Closed.",
+      "reporter": "Reporter T.M.",
+      "ai": {
+        "model": "lfm3-vl:2b",
+        "seconds": 91.2,
+        "type": "leak",
+        "severity": "burst",
+        "description": "A large mound of sand and weeds on a cracked paved verge beside a road, with scattered litter, indicating a burst water main leak.",
+        "agreed": false
+      }
+    }
+  ]
+}

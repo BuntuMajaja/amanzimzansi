@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ward <%= ward_code %> — Ranked Fault Queue · AmanziMzansi</title>
+  <meta name="description" content="Open faults in Ward <%= ward_code %>, ordered by cost of water lost per hour then hours-unresolved. Suburb cells link to the live feed filter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & PALETTE (reused from views/municipality.ejs :root)
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #0d1b2a;
+      --ink-2:     #1b3a5c;
+      --slate:     #2e4057;
+      --muted:     #6e8ca0;
+      --fog:       #d6e4ed;
+      --bg:        #0b1829;
+      --card:      #12243a;
+      --card-2:    #1a3352;
+      --blue:      #0096c7;
+      --blue-lt:   #48cae4;
+      --blue-glow: rgba(0,150,199,0.18);
+      --red:       #e63946;
+      --green:     #52b788;
+      --gold:      #f4a261;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius:    10px;
+      --radius-sm: 6px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fog);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    a { color: var(--blue-lt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* Back link above the header */
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .back-link:hover { color: var(--blue-lt); }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .page-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .page-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+    .page-title span { color: var(--blue-lt); }
+    .page-sub {
+      font-size: 1.02rem;
+      color: var(--fog);
+      max-width: 70ch;
+    }
+    .page-meta {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 1.25rem;
+    }
+    .page-meta b { color: var(--fog); font-weight: 600; }
+
+    /* ============================================================
+       SUMMARY STRIP
+    ============================================================ */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .at-card {
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.12);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      position: relative;
+    }
+    .at-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--blue);
+    }
+    .at-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .at-card-value {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .at-card-footnote {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(0,150,199,0.1);
+    }
+
+    /* ============================================================
+       TABLE
+    ============================================================ */
+    .queue-table-wrap {
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.12);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    .queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .queue-table thead th {
+      text-align: left;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+      background: var(--card-2);
+    }
+    .queue-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--fog);
+      vertical-align: top;
+    }
+    .queue-table tbody tr:hover { background: rgba(0,150,199,0.04); }
+    .queue-table tbody tr:last-child td { border-bottom: none; }
+
+    .queue-table .col-rank   { width: 50px;  font-family: var(--font-head); font-weight: 800; color: var(--muted); }
+    .queue-table .col-days,
+    .queue-table .col-lph,
+    .queue-table .col-rph    { width: 110px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+    .queue-table .col-source { width: 110px; }
+    .queue-table .col-rph    { color: var(--red); }
+
+    /* Reused fault-type / severity / status badges */
+    .badge-burst,
+    .badge-pressure,
+    .badge-contamination,
+    .badge-leak {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .badge-burst         { background: rgba(230,57,70,0.15);    color: #ff6b6b; }
+    .badge-pressure      { background: rgba(244,162,97,0.15);   color: var(--gold); }
+    .badge-contamination { background: rgba(160,120,255,0.15);  color: #c4b5fd; }
+    .badge-leak          { background: rgba(72,202,228,0.15);   color: var(--blue-lt); }
+
+    .status-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .status-reported  { background: rgba(230,57,70,0.15);    color: var(--red); }
+    .status-attending { background: rgba(0,150,199,0.15);    color: var(--blue-lt); }
+
+    .badge-sev-critical,
+    .badge-sev-high,
+    .badge-sev-medium,
+    .badge-sev-low {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .badge-sev-critical { background: rgba(230,57,70,0.2);    color: #ff6b6b; }
+    .badge-sev-high     { background: rgba(244,162,97,0.2);   color: var(--gold); }
+    .badge-sev-medium   { background: rgba(0,150,199,0.15);   color: var(--blue-lt); }
+    .badge-sev-low      { background: rgba(82,183,136,0.15);  color: var(--green); }
+
+    .meta-value {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--fog);
+    }
+    .meta-value.loss     { color: var(--red); }
+
+    /* Suburb is the click-through to the existing per-fault card on /?suburb=... */
+    .suburb-cell {
+      color: white;
+      font-weight: 700;
+      max-width: 26ch;
+    }
+    .suburb-cell a { color: white; }
+    .suburb-cell a:hover { color: var(--blue-lt); text-decoration: underline; }
+    .area-cell {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .source-cell {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .source-cell a { color: var(--blue-lt); }
+
+    /* ============================================================
+       FOOTNOTES
+    ============================================================ */
+    .tariff-footnote {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid rgba(0,150,199,0.1);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: var(--card-2);
+    }
+    .tariff-footnote code {
+      background: rgba(72,202,228,0.08);
+      color: var(--blue-lt);
+      padding: 0.05rem 0.35rem;
+      border-radius: 3px;
+      font-family: 'SFMono-Regular', Menlo, monospace;
+      font-size: 0.78rem;
+    }
+
+    .pitch-disclaimer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 80ch;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.35; }
+  </style>
+</head>
+<body>
+  <%
+    // Render-time isValidUrl — mirrors layout.ejs:1844 verbatim
+    function isValidUrl(url) {
+      if (!url) return false;
+      try {
+        var u = new URL(url);
+        return u.protocol === 'https:' && u.hostname.includes('.') && u.pathname !== '/' && u.pathname !== '/incidents/';
+      } catch (e) { return false; }
+    }
+
+    var badgeMap = { burst_main: 'badge-burst', low_pressure: 'badge-pressure', contamination: 'badge-contamination', leak: 'badge-leak' };
+    var labelMap = { burst_main: 'Burst Main', low_pressure: 'Low Pressure', contamination: 'Contamination', leak: 'Leak' };
+  %>
+  <div class="container">
+
+    <a href="/ward" class="back-link">← All wards</a>
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div class="eyebrow">Ward <%= ward_code %> · ranked fault queue</div>
+      <h1 class="page-title">Open faults in <span>Ward <%= ward_code %></span></h1>
+      <p class="page-sub">
+        Active faults scoped to Ward <%= ward_code %>, ordered by cost of water lost per hour,
+        then by hours-unresolved. Click any suburb to jump to the live feed pre-filtered to it.
+      </p>
+      <div class="page-meta">
+        <span>Open faults in queue: <b><%= faults.length %></b></span>
+        <% if (computedAt) { %>
+          <span>Last computed: <b><%= new Date(computedAt).toISOString().slice(0,19).replace('T',' ') %> UTC</b></span>
+        <% } %>
+        <span>Tariff: <b>R<%= rate.toFixed(5) %>/L</b> · Johannesburg Water 2024/25 domestic</span>
+      </div>
+    </div>
+
+    <!-- SUMMARY STRIP -->
+    <div class="summary-strip">
+      <div class="at-card">
+        <div class="at-card-label">Active faults</div>
+        <div class="at-card-value"><%= faults.length %></div>
+        <div class="at-card-footnote">WHERE ward = <%= ward_code %> AND status IN ('reported','attending')</div>
+      </div>
+      <div class="at-card">
+        <div class="at-card-label">Active water loss</div>
+        <div class="at-card-value">
+          <%= (wardSummary.totalLossPerHour || 0).toLocaleString() %> <span style="font-size:0.5em; color:var(--muted);">L/hr</span>
+        </div>
+        <div class="at-card-footnote">Sum of <code>water_loss_litres_per_hour</code></div>
+      </div>
+      <div class="at-card">
+        <div class="at-card-label">Cost of water lost</div>
+        <div class="at-card-value">
+          R <%= Math.round(wardSummary.totalCostPerHour || 0).toLocaleString() %> <span style="font-size:0.5em; color:var(--muted);">/hr</span>
+        </div>
+        <div class="at-card-footnote" title="Cost (R/hr) = Σ(water_loss_litres_per_hour × water_rate_r_per_litre) for this ward">Total active loss × tariff</div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="queue-table-wrap">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th>Suburb</th>
+            <th>Type</th>
+            <th>Severity / Status</th>
+            <th class="col-source">Source</th>
+            <th class="col-days">Days open</th>
+            <th class="col-lph">Water loss</th>
+            <th class="col-rph">Cost (R/hr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (faults.length === 0) { %>
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <div class="empty-icon">💧</div>
+                  <p>No active faults reported for Ward <%= ward_code %> right now.</p>
+                </div>
+              </td>
+            </tr>
+          <% } else { %>
+            <% faults.forEach(function(f, idx) { %>
+              <tr>
+                <td class="col-rank"><%= idx + 1 %></td>
+                <td>
+                  <% if (f.suburb) { %>
+                    <div class="suburb-cell">
+                      <a href="/?suburb=<%= encodeURIComponent(f.suburb) %>#live-feed"><%= f.suburb %></a>
+                    </div>
+                  <% } else { %>
+                    <div class="suburb-cell">Unknown suburb</div>
+                  <% } %>
+                  <% if (f.area) { %><div class="area-cell"><%= f.area %></div><% } %>
+                </td>
+                <td>
+                  <span class="<%= badgeMap[f.fault_type] || 'badge-burst' %>"><%= labelMap[f.fault_type] || (f.fault_type || 'Other') %></span>
+                </td>
+                <td>
+                  <span class="badge-sev-<%= f.severity || 'low' %>"><%= f.severity || 'low' %></span>
+                  <span class="status-badge status-<%= f.status %>" style="margin-left:0.35rem;"><%= f.status %></span>
+                </td>
+                <td class="source-cell">
+                  <% if (f.source_url && isValidUrl(f.source_url)) { %>
+                    📎 <a href="<%= f.source_url %>" target="_blank" rel="noopener">Source</a>
+                  <% } else if (f.source) { %>
+                    <%= f.source %>
+                  <% } else { %>
+                    —
+                  <% } %>
+                </td>
+                <td class="col-days meta-value">
+                  <% var days = (f.days_open != null) ? Math.floor(f.days_open * 10) / 10 : null; %>
+                  <% if (days != null && days >= 0) { %>
+                    <%= days.toFixed(1) %>d
+                  <% } else { %>
+                    —
+                  <% } %>
+                </td>
+                <td class="col-lph meta-value loss">
+                  <% if (f.water_loss_litres_per_hour) { %>
+                    <%= f.water_loss_litres_per_hour.toLocaleString() %> L/hr
+                  <% } else { %>
+                    —
+                  <% } %>
+                </td>
+                <td class="col-rph" title="≈ water_loss_litres_per_hour × R0.02394/L (JW 2024/25 domestic tariff)">
+                  <% var cost = f.cost_per_hour || 0; %>
+                  R <%= Math.round(cost).toLocaleString() %> /hr
+                </td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+      <div class="tariff-footnote">
+        Cost (R/hr) = <code>water_loss_litres_per_hour</code> × <code>municipalities.water_rate_r_per_litre</code>
+        (R<span><%= rate.toFixed(5) %></span>/L · Johannesburg Water 2024/25 domestic tariff)
+      </div>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <p class="pitch-disclaimer">
+      Prepared for Ward <%= ward_code %> · AmanziMzansi is an independent civic-tech
+      project and is not affiliated with Johannesburg Water or the City of
+      Johannesburg. All figures are computed live from the public AmanziMzansi
+      fault dataset; ranking and tariff are auditable in the source query.
+    </p>
+
+  </div>
+</body>
+</html>

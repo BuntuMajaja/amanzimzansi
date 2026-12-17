@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wards ranked by active water-loss cost · AmanziMzansi</title>
+  <meta name="description" content="Open JHB water faults grouped by reported ward. Wards ranked by total cost of water lost per hour — ranked offline for ward councillor outreach.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & PALETTE (mirrors views/municipality.ejs :root exactly)
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #0d1b2a;
+      --ink-2:     #1b3a5c;
+      --slate:     #2e4057;
+      --muted:     #6e8ca0;
+      --fog:       #d6e4ed;
+      --bg:        #0b1829;
+      --card:      #12243a;
+      --card-2:    #1a3352;
+      --blue:      #0096c7;
+      --blue-lt:   #48cae4;
+      --blue-glow: rgba(0,150,199,0.18);
+      --red:       #e63946;
+      --green:     #52b788;
+      --gold:      #f4a261;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius:    10px;
+      --radius-sm: 6px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fog);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    a { color: var(--blue-lt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* ============================================================
+       HEADER (mirrors municipality.ejs:58-92)
+    ============================================================ */
+    .page-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .page-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+    .page-title span { color: var(--blue-lt); }
+    .page-sub {
+      font-size: 1.02rem;
+      color: var(--fog);
+      max-width: 70ch;
+    }
+    .page-meta {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 1.25rem;
+    }
+    .page-meta b { color: var(--fog); font-weight: 600; }
+
+    /* ============================================================
+       SUMMARY STRIP (mirrors municipality.ejs:97-141)
+    ============================================================ */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .at-card {
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.12);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      position: relative;
+    }
+    .at-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--blue);
+    }
+    .at-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    .at-card-value {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .at-card-footnote {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(0,150,199,0.1);
+    }
+    .at-card-citation { /* citation pattern from layout.ejs:1351 */ }
+
+    /* ============================================================
+       TABLE (mirrors municipality.ejs:146-251)
+    ============================================================ */
+    .queue-table-wrap {
+      background: var(--card);
+      border: 1px solid rgba(0,150,199,0.12);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    .queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .queue-table thead th {
+      text-align: left;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgba(0,150,199,0.15);
+      background: var(--card-2);
+    }
+    .queue-table tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--fog);
+      vertical-align: top;
+    }
+    .queue-table tbody tr:hover { background: rgba(0,150,199,0.04); }
+    .queue-table tbody tr:last-child td { border-bottom: none; }
+
+    .queue-table .col-rank       { width: 50px;  font-family: var(--font-head); font-weight: 800; color: var(--muted); }
+    .queue-table .col-count,
+    .queue-table .col-lph,
+    .queue-table .col-rph        { width: 130px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+    .queue-table .col-rph        { color: var(--red); }
+
+    .meta-value     { font-size: 0.83rem; font-weight: 600; color: var(--fog); }
+    .meta-value.loss { color: var(--red); }
+
+    .ward-cell {
+      color: white;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .ward-cell a { color: white; }
+    .ward-cell a:hover { color: var(--blue-lt); text-decoration: underline; }
+
+    /* ============================================================
+       FOOTNOTES
+    ============================================================ */
+    .tariff-footnote {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid rgba(0,150,199,0.1);
+      border-radius: 0 0 var(--radius) var(--radius);
+      background: var(--card-2);
+    }
+    .tariff-footnote code {
+      background: rgba(72,202,228,0.08);
+      color: var(--blue-lt);
+      padding: 0.05rem 0.35rem;
+      border-radius: 3px;
+      font-family: 'SFMono-Regular', Menlo, monospace;
+      font-size: 0.78rem;
+    }
+
+    .pitch-disclaimer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 80ch;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; opacity: 0.35; }
+  </style>
+</head>
+<body>
+  <%
+    var totalCost = wards.reduce(function(s, w) { return s + (w.totalCostPerHour || 0); }, 0);
+  %>
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <div class="eyebrow">Ward councillor view · ranked</div>
+      <h1 class="page-title">Wards ranked by <span>· active water-loss cost</span></h1>
+      <p class="page-sub">
+        Open faults grouped by reported ward. Wards sorted by total cost of water
+        lost per hour — so the worst-impacted constituencies surface first.
+      </p>
+      <div class="page-meta">
+        <span>Wards with active faults: <b><%= totalWards %></b></span>
+        <span>Active faults across wards: <b><%= totalActiveAcrossWards %></b></span>
+        <% if (computedAt) { %>
+          <span>Last computed: <b><%= new Date(computedAt).toISOString().slice(0,19).replace('T',' ') %> UTC</b></span>
+        <% } %>
+        <span>Tariff: <b>R<%= rate.toFixed(5) %>/L</b> · Johannesburg 2024/25 domestic</span>
+      </div>
+    </div>
+
+    <!-- SUMMARY STRIP -->
+    <div class="summary-strip">
+      <div class="at-card">
+        <div class="at-card-label">Wards with active faults</div>
+        <div class="at-card-value"><%= totalWards %></div>
+        <div class="at-card-footnote">WHERE ward IS NOT NULL AND status IN ('reported','attending')</div>
+      </div>
+      <div class="at-card">
+        <div class="at-card-label">Active faults across wards</div>
+        <div class="at-card-value">
+          <%= totalActiveAcrossWards.toLocaleString() %>
+        </div>
+        <div class="at-card-footnote">Sum of <code>active_count</code> per ward</div>
+      </div>
+      <div class="at-card">
+        <div class="at-card-label">Total cost of water lost</div>
+        <div class="at-card-value">
+          R <%= Math.round(totalCost).toLocaleString() %> <span style="font-size:0.5em; color:var(--muted);">/hr</span>
+        </div>
+        <div class="at-card-footnote at-card-citation" title="Cost (R/hr) = Σ(water_loss_litres_per_hour × water_rate_r_per_litre) per ward">Σ ward cost × tariff</div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="queue-table-wrap">
+      <table class="queue-table">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th>Ward</th>
+            <th class="col-count">Active faults</th>
+            <th class="col-lph">Water loss (L/hr)</th>
+            <th class="col-rph">Cost (R/hr)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (wards.length === 0) { %>
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  <div class="empty-icon">💧</div>
+                  <p>No wards have active faults right now.</p>
+                </div>
+              </td>
+            </tr>
+          <% } else { %>
+            <% wards.forEach(function(w, idx) { %>
+              <tr>
+                <td class="col-rank"><%= idx + 1 %></td>
+                <td>
+                  <div class="ward-cell">
+                    <a href="/ward/<%= encodeURIComponent(w.ward) %>">Ward <%= w.ward %></a>
+                  </div>
+                </td>
+                <td class="col-count meta-value"><%= w.activeCount.toLocaleString() %></td>
+                <td class="col-lph meta-value loss">
+                  <%= (w.totalLossPerHour || 0).toLocaleString() %>
+                </td>
+                <td class="col-rph" title="≈ water_loss_litres_per_hour × R0.02394/L (JW 2024/25 domestic tariff)">
+                  R <%= Math.round(w.totalCostPerHour || 0).toLocaleString() %> /hr
+                </td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+      <div class="tariff-footnote">
+        Cost (R/hr) = <code>water_loss_litres_per_hour</code> × <code>municipalities.water_rate_r_per_litre</code>
+        (R<span><%= rate.toFixed(5) %></span>/L · Johannesburg Water 2024/25 domestic tariff)
+      </div>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <p class="pitch-disclaimer">
+      Prepared for ward councillors · AmanziMzansi is an independent civic-tech
+      project and is not affiliated with Johannesburg Water or the City of
+      Johannesburg. All figures are computed live from the public AmanziMzansi
+      fault dataset; ranking and tariff are auditable in the source query.
+    </p>
+
+  </div>
+</body>
+</html>

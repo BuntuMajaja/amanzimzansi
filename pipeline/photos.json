@@ -1,0 +1,23 @@
+{
+  "_note": "Crops remove number plates, people, shadows and fingers before anything is published. Box = [left, top, right, bottom] as fractions of the frame.",
+  "photos": [
+    {"src": "09-image.jpeg", "out": "r01-a.jpg", "crop": [0, 0.32, 1, 1]},
+    {"src": "10-image.jpeg", "out": "r02-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "11-image.jpeg", "out": "r02-b.jpg", "crop": [0.1, 0.32, 1, 1]},
+    {"src": "12-image.jpeg", "out": "r03-a.jpg", "crop": [0, 0.38, 1, 1]},
+    {"src": "14-image.jpeg", "out": "r04-a.jpg", "crop": [0, 0.05, 1, 0.58]},
+    {"src": "17-video.mp4", "frame_s": 8, "out": "r05-a.jpg", "crop": [0, 0.42, 1, 0.84]},
+    {"src": "20-image.jpeg", "out": "r06-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "22-image.jpeg", "out": "r07-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "21-image.jpeg", "out": "r08-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "24-image.jpeg", "out": "r08-b.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "29-image.jpeg", "out": "r09-a.jpg", "crop": [0, 0.1, 1, 0.9]},
+    {"src": "30-image.jpeg", "out": "r10-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "32-image.jpeg", "out": "r11-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "35-image.jpeg", "out": "r12-a.jpg", "crop": [0, 0, 1, 1]},
+    {"src": "36-image.jpeg", "out": "r12-b.jpg", "crop": [0, 0.3, 1, 1]},
+    {"src": "27-image.jpeg", "out": "r13-a.jpg", "crop": [0, 0.2, 1, 1]},
+    {"src": "28-image.jpeg", "out": "r14-a.jpg", "crop": [0, 0.2, 1, 1]},
+    {"src": "33-image.jpeg", "out": "r15-a.jpg", "crop": [0, 0, 1, 1]}
+  ]
+}
